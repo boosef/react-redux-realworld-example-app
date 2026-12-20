@@ -17,16 +17,35 @@ We also have notes in [**our wiki**](https://github.com/gothinkster/react-redux-
 
 You can view a live demo over at https://react-redux.realworld.io/
 
-To get the frontend running locally:
+You need **Node 22** (the version is in `.nvmrc`; with nvm, run `nvm use`) and npm 10.
 
-- Clone this repo
-- `npm install` to install all req'd dependencies
-- `npm start` to start the local server (this project uses create-react-app)
+```sh
+npm ci              # install the exact dependency versions from package-lock.json
+npm start           # dev server at http://localhost:4100
+npm run build       # production build in build/
+npm run preview     # serve that build at http://localhost:4100
+npm test            # unit tests (Vitest)
+npm run lint        # ESLint
+```
 
-Local web server will use port 4100 instead of standard React's port 3000 to prevent conflicts with some backends like Node or Rails. You can configure port in scripts section of `package.json`: we use [cross-env](https://github.com/kentcdodds/cross-env) to set environment variable PORT for React scripts, this is Windows-compatible way of setting environment variables.
- 
-Alternatively, you can add `.env` file in the root folder of project to set environment variables (use PORT to change webserver's port). This file will be ignored by git, so it is suitable for API keys and other sensitive stuff. Refer to [dotenv](https://github.com/motdotla/dotenv) and [React](https://github.com/facebookincubator/create-react-app/blob/master/packages/react-scripts/template/README.md#adding-development-environment-variables-in-env) documentation for more details. Also, please remove setting variable via script section of `package.json` - `dotenv` never override variables if they are already set.  
+The local web server uses port 4100 instead of the usual 3000 to avoid conflicts with backends like Node or Rails. To change it, edit `server.port` in `vite.config.mjs`.
 
+### Browser tests
+
+The browser tests (Playwright) run against the production build, with every API response and third-party asset served from local fixtures, so they never touch the network:
+
+```sh
+npx playwright install chromium   # once per machine
+npm run build
+npm run test:e2e
+```
+
+To check that no request left the fixtures, record the requests and summarize them, as CI does:
+
+```sh
+E2E_REQUEST_LOG=e2e-requests.jsonl npm run test:e2e
+node e2e/request-summary.mjs e2e-requests.jsonl
+```
 ### Making requests to the backend API
 
 For convenience, we have a live API server running at https://conduit.productionready.io/api for the application to make requests against. You can view [the API spec here](https://github.com/GoThinkster/productionready/blob/master/api) which contains all routes & responses for the server.
