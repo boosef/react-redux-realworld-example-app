@@ -45,7 +45,7 @@ test.describe('reading an article', () => {
     await expect(meta.getByText('Edit Article')).toHaveCount(0);
     await expect(meta.getByText('Delete Article')).toHaveCount(0);
 
-    await expect(body(page).locator('h1')).toHaveText('Dragons');
+    await expect(body(page).locator('h1')).toHaveText('Dragons (deliberately wrong)');
     await expect(body(page).locator('h1')).toHaveAttribute('id', 'dragons');
     await expect(body(page).locator('em')).toHaveText('patience');
     await expect(body(page).locator('strong')).toHaveText('trust');
