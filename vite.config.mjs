@@ -21,8 +21,8 @@ const jsxInJs = command => ({
 
 export default defineConfig(({ command }) => ({
   plugins: [jsxInJs(command), react()],
-  // Code written for webpack 3 reads `global` (src/agent.js,
-  // src/components/Home/index.js), which webpack mapped to window.
+  // Code written for webpack 3 reads `global` (src/components/Home/index.js),
+  // which webpack mapped to window.
   define: {
     global: 'globalThis'
   },
