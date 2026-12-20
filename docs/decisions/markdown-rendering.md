@@ -1,23 +1,37 @@
-# Markdown rendering after the marked upgrade
+# Markdown rendering without marked 0.3.19
 
 Article bodies were rendered by marked 0.3.19 with `{ sanitize: true }`
 (`src/components/Article/index.js`). That version has known ReDoS and XSS
 advisories and is no longer maintained. They are now rendered by
-`src/markdown.js`:
+`src/markdown.js`, which has no markdown library dependency:
 
-1. marked 18.4.2, configured to parse the way marked 0.3.19 did: raw HTML is
-   escaped and shown as text, headings keep their generated ids, code blocks
-   keep their `lang-` class, table cells keep `style="text-align:…"`, and links
-   with `javascript:`, `vbscript:` or `data:` URLs are reduced to their text.
+1. A port of marked 0.3.19's lexer, parser and inline renderer (MIT,
+   Christopher Jeffrey) that produces the same HTML it did with
+   `{ sanitize: true }`: raw HTML is escaped and shown as text, headings keep
+   their generated ids, code blocks keep their `lang-` class, table cells keep
+   `style="text-align:…"`, and links with `javascript:`, `vbscript:` or
+   `data:` URLs are reduced to their text.
 2. DOMPurify 3.5.2 cleans that HTML before React inserts it.
 
-The old parsing rules that backtracked on crafted input are rewritten as
-linear scans that give the same result.
+An earlier version of this change configured current marked (18.x) to
+imitate 0.3.19. Review found inputs where it did not (link definitions inside
+lists, emphasis and email edge cases, escapes), so it was replaced by the
+port and the `marked` dependency was removed.
+
+The port keeps 0.3.19's rules, but not its implementation where that was
+unsafe:
+
+- Rules whose regular expressions backtracked on crafted input are linear
+  scans that give the same result. Where a rule needed "the next closing
+  delimiter", that is looked up in an index built once per string.
+- 0.3.19 recursed once per level of nesting (quotes, lists, emphasis, link
+  text). The port keeps nesting on explicit stacks, so deep nesting cannot
+  overflow the call stack.
 
 ## Differences from marked 0.3.19
 
 These are every difference found. Each one is either invisible to a reader
-or safer.
+or safer. Differences 1, 4 and 5 come from DOMPurify; 2 and 6 from the port.
 
 ### 1. Some heading ids are dropped (safer)
 
@@ -31,7 +45,7 @@ any script on the page (DOM clobbering). Examples: `title`, `cookie`,
 | --- | --- | --- |
 | `# Title` | `<h1 id="title">Title</h1>` | `<h1>Title</h1>` |
 | `## Cookie` | `<h2 id="cookie">Cookie</h2>` | `<h2>Cookie</h2>` |
-| `# Location` | `<h1 id="location">Location</h1>` | `<h1>Location</h1>` |
+| `## Links` | `<h2 id="links">Links</h2>` | `<h2>Links</h2>` |
 
 The heading looks the same. A link to `#title` on the article page no
 longer scrolls to that heading. Other ids (`# Summary` → `id="summary"`,
@@ -55,11 +69,34 @@ broken image; now they see the alt text. `data:` images are kept, as before.
 | `<someone@example.com>` | `<a href="mailto:&#115;&#x6f;&#109;…">&#115;&#x6f;&#109;…</a>` (a random mix of hex and decimal entities, different on every render) | `<a href="mailto:someone@example.com">someone@example.com</a>` |
 
 Bare addresses such as `someone@example.com` were never encoded and are
-unchanged.
+unchanged. The browser decodes the entities, so the link text and target are
+the same.
 
-The browser decodes the entities, so the link text and target are the same.
+### 4. Links to non-web URL schemes lose their target (safer)
 
-### 4. HTML is re-serialized (invisible)
+DOMPurify keeps `href` and `src` only for relative URLs and the schemes
+`http`, `https`, `ftp`, `ftps`, `mailto`, `tel`, `callto`, `sms`, `cid`,
+`xmpp` and `matrix`. Any other scheme is removed, so the link stays in the
+page as text that cannot be clicked. That blocks links that hand off to other
+programs on the reader's machine (`ms-msdt:`, `file:`, custom app schemes).
+
+| Markdown | Before | After |
+| --- | --- | --- |
+| `[x](irc://irc.example.net/chan)` | `<a href="irc://irc.example.net/chan">x</a>` | `<a>x</a>` |
+| `[x](magnet:?xt=urn:btih:abc)` | `<a href="magnet:?xt=urn:btih:abc">x</a>` | `<a>x</a>` |
+| `[x](ssh://git@example.test)` | `<a href="ssh://git@example.test">x</a>` | `<a>x</a>` |
+| `[x](webcal://example.test/cal.ics)` | `<a href="webcal://example.test/cal.ics">x</a>` | `<a>x</a>` |
+| `[x](file:///etc/hosts)` | `<a href="file:///etc/hosts">x</a>` | `<a>x</a>` |
+| `[x](ms-msdt:/id)` | `<a href="ms-msdt:/id">x</a>` | `<a>x</a>` |
+| `[x](myapp://open)` | `<a href="myapp://open">x</a>` | `<a>x</a>` |
+| `<foo:bar>` | `<a href="foo:bar">foo:bar</a>` | `<a>foo:bar</a>` |
+| `![x](file:///a.png)` | `<img src="file:///a.png" alt="x">` | `<img alt="x">` |
+
+The same applies to reference-style links and definitions with these URLs.
+A `file:` image could not load from the site before either, so the reader
+sees the alt text in both cases.
+
+### 5. HTML is re-serialized (invisible)
 
 DOMPurify parses the HTML and writes it back out, so characters that marked
 escaped in text are written as themselves where HTML allows it. The page
@@ -71,30 +108,66 @@ escaped in text are written as themselves where HTML allows it. The page
 | `What's "new"` | `<p>What&#39;s &quot;new&quot;</p>` | `<p>What's "new"</p>` |
 | `<a href="x">` | `<p>&lt;a href=&quot;x&quot;&gt;</p>` | `<p>&lt;a href="x"&gt;</p>` |
 
+### 6. Deeply nested input renders instead of failing (safer)
+
+| Markdown | Before | After |
+| --- | --- | --- |
+| `> ` repeated 5,000 times, then `a` | `RangeError: Maximum call stack size exceeded`; the article page fails to render | 5,000 nested `<blockquote>` elements around `a` |
+| `- ` repeated 2,500 times, then `a` | same error | 2,500 nested `<ul><li>` |
+| `*` + `**` repeated 12,500 times + `a` | same error | nested `<strong>`, the same text 0.3.19 gives at depths it can handle |
+
+In Node, 0.3.19 overflowed at about 4,400 nested quotes, 2,500 nested list
+markers and 12,500 nested emphasis markers. Where it does not overflow, the
+output is the same.
+
+Very deep nesting is still slow to display, because the browser lays out
+thousands of nested elements: in headless Chromium, 5,000 nested quotes took
+about 0.8 s and 10,000 nested list markers or 20,000 quotes about 4–6 s.
+Parsing itself is fast (5,000 levels in under 0.2 s in Node); the time goes
+to DOMPurify and layout. An article like that only slows its own page, and
+before this change it did not display at all.
+
 ## Unchanged on purpose
 
 - Raw HTML is still shown as text (`<script>alert(1)</script>` renders as
   `<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>`), never as elements.
 - Link URLs still end at the first `)`, so `[x](a(b))` still renders a link
   to `a(b` followed by `)`.
-- Thousands of nested quotes or list markers (`> > > …`, `1. 1. 1. …`)
-  exceed the call stack in marked 0.3.19 and in current marked alike; the
-  article page fails to render either way.
+- Link definitions keep 0.3.19's quirks: they are recognised at the top
+  level and in quotes but not in lists, the first definition of a label
+  wins, labels are compared after `toLowerCase()`, and the URL and title are
+  used as written (backslash escapes are not removed).
+- Emphasis, email and escape edge cases render as they did, for example
+  `Contact _team@example.test` links `_team@example.test` including the
+  underscore.
+- Nesting that deepens by one level on each line (`> a`, `>> a`,
+  `>>> a`, …, or list items indented two more spaces each line) still costs
+  time that grows faster than the input, because each level re-reads the
+  lines below it, as 0.3.19 did. The port is faster: for 400 such lines
+  (160 kB) of indented list items it takes about 0.9 s in Node, where 0.3.19
+  took about 8.6 s; 800 lines (640 kB) take about 6 s, where 0.3.19 had not
+  finished after 100 s.
 
 ## How this was checked
 
-- `src/markdown.fixtures.json`: 60 article bodies (real-looking posts, edge
-  cases, injection attempts) with the HTML marked 0.3.19 produced for them.
-  `src/markdown.test.js` checks that the parser matches it byte for byte,
-  that the page is the same after DOMPurify, and that only the fixtures
-  listed above differ.
-- Randomized comparison against marked 0.3.19 on 68,000 generated documents
-  of up to 120 lines (headings, lists, quotes, tables, code, links, images,
-  emphasis, HTML, entities): no parser differences; every page difference
-  fell under 1–4.
+- `src/markdown.fixtures.json`: 95 article bodies with the HTML marked
+  0.3.19 produced for them: 60 real-looking posts, edge cases and injection
+  attempts, and 35 regression inputs found in review (link definitions,
+  emails, escapes, nested emphasis). `src/markdown.test.js` checks that the
+  parser matches 0.3.19 byte for byte, that the page is the same after
+  DOMPurify, and that only the fixtures listed above differ.
+- Randomized comparison against marked 0.3.19 on about 5.9 million generated
+  documents in five families (article-like documents mixing every block and
+  inline rule; random strings over markdown punctuation; bracket and link
+  syntax; Unicode and case-folding characters; nested block structure): no
+  parser differences.
 - 37 inputs that made the old rules backtrack are parsed at 50 kB each in
-  the unit tests, each well under a second (locally at most about 0.15 s; at
-  100 kB at most about 0.26 s). A first port of the old regular expressions
-  needed over 15 s on some of them.
-- In headless Chromium, 15,000 generated documents rendered in at most
-  14 ms each with no growth in memory.
+  the unit tests, each well under a second. A first port of the old regular
+  expressions needed over 15 s on some of them.
+- Unit tests parse 5,000 levels of nested quotes, bullet lists, numbered
+  lists and emphasis without error.
+- The built app was loaded in headless Chromium and Firefox with articles
+  containing deep nesting (up to 50,000 emphasis markers, 20,000 quotes,
+  10,000 list markers), link definitions in lists and email edge cases. All
+  rendered without page errors, and the text matched 0.3.19 wherever 0.3.19
+  could render it.

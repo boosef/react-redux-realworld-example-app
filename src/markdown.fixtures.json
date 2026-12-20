@@ -365,5 +365,216 @@
     "body": "# a\" onclick=\"alert(1)",
     "before": "<h1 id=\"a-onclick-alert-1-\">a&quot; onclick=&quot;alert(1)</h1>\n",
     "after": "<h1 id=\"a-onclick-alert-1-\">a\" onclick=\"alert(1)</h1>\n"
+  },
+  {
+    "name": "regressions/defs-1",
+    "body": "## Links\n\n- [GitHub]: https://github.com/example/repo\n- [Docs]: https://docs.example.test",
+    "before": "<h2 id=\"links\">Links</h2>\n<ul>\n<li>[GitHub]: <a href=\"https://github.com/example/repo\">https://github.com/example/repo</a></li>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a></li>\n</ul>\n",
+    "after": "<h2>Links</h2>\n<ul>\n<li>[GitHub]: <a href=\"https://github.com/example/repo\">https://github.com/example/repo</a></li>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a></li>\n</ul>\n",
+    "pageDiffers": true
+  },
+  {
+    "name": "regressions/defs-2",
+    "body": "Sources:\n\n1. [1]: https://a.test/paper.pdf\n2. [2]: https://b.test/post",
+    "before": "<p>Sources:</p>\n<ol>\n<li>[1]: <a href=\"https://a.test/paper.pdf\">https://a.test/paper.pdf</a></li>\n<li>[2]: <a href=\"https://b.test/post\">https://b.test/post</a></li>\n</ol>\n",
+    "after": "<p>Sources:</p>\n<ol>\n<li>[1]: <a href=\"https://a.test/paper.pdf\">https://a.test/paper.pdf</a></li>\n<li>[2]: <a href=\"https://b.test/post\">https://b.test/post</a></li>\n</ol>\n"
+  },
+  {
+    "name": "regressions/defs-3",
+    "body": "- [Docs]: https://docs.example.test \"Official docs\"",
+    "before": "<ul>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a> &quot;Official docs&quot;</li>\n</ul>\n",
+    "after": "<ul>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a> \"Official docs\"</li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/defs-4",
+    "body": "- [r]: http://a.test\n\n[x][r]",
+    "before": "<ul>\n<li>[r]: <a href=\"http://a.test\">http://a.test</a></li>\n</ul>\n<p>[x][r]</p>\n",
+    "after": "<ul>\n<li>[r]: <a href=\"http://a.test\">http://a.test</a></li>\n</ul>\n<p>[x][r]</p>\n"
+  },
+  {
+    "name": "regressions/defs-5",
+    "body": "> [r]: http://a.test\n\n[x][r]",
+    "before": "<blockquote>\n</blockquote>\n<p><a href=\"http://a.test\">x</a></p>\n",
+    "after": "<blockquote>\n</blockquote>\n<p><a href=\"http://a.test\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-6",
+    "body": "[x][r]\n\n[r]: <http://a.test/a b>",
+    "before": "<p>[x][r]</p>\n<p>[r]: &lt;<a href=\"http://a.test/a\">http://a.test/a</a> b&gt;</p>\n",
+    "after": "<p>[x][r]</p>\n<p>[r]: &lt;<a href=\"http://a.test/a\">http://a.test/a</a> b&gt;</p>\n"
+  },
+  {
+    "name": "regressions/defs-7",
+    "body": "[r]:>",
+    "before": "<p>[r]:&gt;</p>\n",
+    "after": "<p>[r]:&gt;</p>\n"
+  },
+  {
+    "name": "regressions/defs-8",
+    "body": "[x][ẞ]\n\n[SS]: http://a.test",
+    "before": "<p>[x][ẞ]</p>\n",
+    "after": "<p>[x][ẞ]</p>\n"
+  },
+  {
+    "name": "regressions/defs-9",
+    "body": "[x][a\\]b]\n\n[a\\]b]: http://a.test",
+    "before": "<p>[x]<a href=\"http://a.test\">a]b</a></p>\n",
+    "after": "<p>[x]<a href=\"http://a.test\">a]b</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-10",
+    "body": "[r]:x \"\"\"\"",
+    "before": "",
+    "after": ""
+  },
+  {
+    "name": "regressions/defs-11",
+    "body": "[r]:_\n[R]][]",
+    "before": "<p>[R]][]</p>\n",
+    "after": "<p>[R]][]</p>\n"
+  },
+  {
+    "name": "regressions/defs-12",
+    "body": "[x_y]:_\n[x_y]][]",
+    "before": "<p>[x_y]][]</p>\n",
+    "after": "<p>[x_y]][]</p>\n"
+  },
+  {
+    "name": "regressions/defs-13",
+    "body": "[x][r]\n\n[r]: <>",
+    "before": "<p><a href=\"&lt;\">x</a></p>\n",
+    "after": "<p><a href=\"&lt;\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-14",
+    "body": "[x][r]\n\n[r]: http://first.test\n[r]: http://second.test",
+    "before": "<p><a href=\"http://first.test\">x</a></p>\n",
+    "after": "<p><a href=\"http://first.test\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-15",
+    "body": "[constructor]: http://x\n\n[constructor]",
+    "before": "<p>[constructor]</p>\n",
+    "after": "<p>[constructor]</p>\n"
+  },
+  {
+    "name": "regressions/defs-16",
+    "body": "[a]: x 'two\nlines'\n\n[a]",
+    "before": "<p><a href=\"x\" title=\"two\nlines\">a</a></p>\n",
+    "after": "<p><a href=\"x\" title=\"two\nlines\">a</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-17",
+    "body": "[a]: x \"a \"b\" c\"\n\n[a]",
+    "before": "<p><a href=\"x\" title=\"a &quot;b&quot; c\">a</a></p>\n",
+    "after": "<p><a href=\"x\" title=\"a &quot;b&quot; c\">a</a></p>\n"
+  },
+  {
+    "name": "regressions/emails-1",
+    "body": "Contact _team@example.test or *sales@example.test* today.",
+    "before": "<p>Contact <a href=\"mailto:_team@example.test\">_team@example.test</a> or <a href=\"mailto:*sales@example.test\">*sales@example.test</a>* today.</p>\n",
+    "after": "<p>Contact <a href=\"mailto:_team@example.test\">_team@example.test</a> or <a href=\"mailto:*sales@example.test\">*sales@example.test</a>* today.</p>\n"
+  },
+  {
+    "name": "regressions/emails-2",
+    "body": "_@z.t",
+    "before": "<p><a href=\"mailto:_@z.t\">_@z.t</a></p>\n",
+    "after": "<p><a href=\"mailto:_@z.t\">_@z.t</a></p>\n"
+  },
+  {
+    "name": "regressions/emails-3",
+    "body": "``@z.t",
+    "before": "<p><a href=\"mailto:``@z.t\">``@z.t</a></p>\n",
+    "after": "<p><a href=\"mailto:``@z.t\">``@z.t</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-1",
+    "body": "[1.]:\\_\n[1.]",
+    "before": "<p><a href=\"\\_\">1.</a></p>\n",
+    "after": "<p><a href=\"\\_\">1.</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-2",
+    "body": "[x][r]\n\n[r]: http://a.test \"a \\\"quoted\\\" word\"",
+    "before": "<p><a href=\"http://a.test\" title=\"a \\&quot;quoted\\&quot; word\">x</a></p>\n",
+    "after": "<p><a href=\"http://a.test\" title=\"a \\&quot;quoted\\&quot; word\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-3",
+    "body": "[x][r]\n\n[r]: http://a.test/\\_x\\_",
+    "before": "<p><a href=\"http://a.test/\\_x\\_\">x</a></p>\n",
+    "after": "<p><a href=\"http://a.test/\\_x\\_\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-4",
+    "body": "# \\>",
+    "before": "<h1 id=\"-\">></h1>\n",
+    "after": "<h1 id=\"-\">&gt;</h1>\n"
+  },
+  {
+    "name": "regressions/escapes-5",
+    "body": "x  \n t",
+    "before": "<p>x<br> t</p>\n",
+    "after": "<p>x<br> t</p>\n"
+  },
+  {
+    "name": "regressions/escapes-6",
+    "body": "!  \n \"",
+    "before": "<p>!<br> &quot;</p>\n",
+    "after": "<p>!<br> \"</p>\n"
+  },
+  {
+    "name": "regressions/escapes-7",
+    "body": "<a \"\">[foo]http://x\n[foo]:\n--",
+    "before": "<p>&lt;a &quot;&quot;&gt;<a href=\"--\">foo</a><a href=\"http://x\">http://x</a></p>\n",
+    "after": "<p>&lt;a \"\"&gt;<a href=\"--\">foo</a><a href=\"http://x\">http://x</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-8",
+    "body": "<a \"\">![]()http://x",
+    "before": "<p>&lt;a &quot;&quot;&gt;<img src=\"\" alt=\"\"><a href=\"http://x\">http://x</a></p>\n",
+    "after": "<p>&lt;a \"\"&gt;<img src=\"\" alt=\"\"><a href=\"http://x\">http://x</a></p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-1",
+    "body": "***a",
+    "before": "<p>***a</p>\n",
+    "after": "<p>***a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-2",
+    "body": "*****a",
+    "before": "<p><strong>*</strong>a</p>\n",
+    "after": "<p><strong>*</strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-3",
+    "body": "*******a",
+    "before": "<p><strong>***</strong>a</p>\n",
+    "after": "<p><strong>***</strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-4",
+    "body": "*********a",
+    "before": "<p><strong><strong>*</strong></strong>a</p>\n",
+    "after": "<p><strong><strong>*</strong></strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-7",
+    "body": "***************a",
+    "before": "<p><strong><strong><strong>***</strong></strong></strong>a</p>\n",
+    "after": "<p><strong><strong><strong>***</strong></strong></strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-40",
+    "body": "*********************************************************************************a",
+    "before": "<p><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>*</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong>a</p>\n",
+    "after": "<p><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>*</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-closed",
+    "body": "***a** b*",
+    "before": "<p><strong>*a</strong> b*</p>\n",
+    "after": "<p><strong>*a</strong> b*</p>\n"
   }
 ]

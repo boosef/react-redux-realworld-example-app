@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
-import renderMarkdown, { marked } from './markdown';
+import renderMarkdown, { parseMarkdown } from './markdown';
 import fixtures from './markdown.fixtures.json';
 
 // markdown.fixtures.json holds article bodies with the HTML that marked
@@ -18,7 +18,7 @@ const reserialize = html => {
 describe('renderMarkdown compared with marked 0.3.19', () => {
   it.each(fixtures.filter(f => !f.parserDiffers).map(f => [f.name, f]))(
     'parses %s exactly as before', (name, f) => {
-      expect(marked.parse(f.body)).toBe(f.before);
+      expect(parseMarkdown(f.body)).toBe(f.before);
     });
 
   it.each(fixtures.filter(f => !f.pageDiffers).map(f => [f.name, f]))(
@@ -38,7 +38,8 @@ describe('renderMarkdown compared with marked 0.3.19', () => {
       'tricky/setext',
       'tricky/heading-trailing-hashes',
       'attacks/image-javascript',
-      'attacks/image-vbscript'
+      'attacks/image-vbscript',
+      'regressions/defs-1'
     ]);
   });
 });
@@ -80,6 +81,20 @@ describe('script URLs', () => {
       expect(renderMarkdown(body)).toBe('<p>x</p>\n');
     });
 
+  it.each([
+    'irc://irc.example.net/chan', 'magnet:?xt=urn:btih:abc', 'ssh://git@example.test',
+    'webcal://example.test/cal.ics', 'file:///etc/hosts', 'ms-msdt:/id', 'myapp://open'
+  ])('drops the target of a link to %s', url => {
+    expect(parseMarkdown(`[x](${url})`)).toBe(`<p><a href="${url}">x</a></p>\n`);
+    expect(renderMarkdown(`[x](${url})`)).toBe('<p><a>x</a></p>\n');
+  });
+
+  it('keeps links to web, mail and phone targets', () => {
+    expect(renderMarkdown('[a](ftp://a.test/f) [b](mailto:a@b.c) [c](tel:+123) [d](/x) [e](#y)'))
+      .toBe('<p><a href="ftp://a.test/f">a</a> <a href="mailto:a@b.c">b</a> <a href="tel:+123">c</a>'
+        + ' <a href="/x">d</a> <a href="#y">e</a></p>\n');
+  });
+
   it('keeps ordinary links and images', () => {
     expect(renderMarkdown('[a](http://a.com "T") ![b](https://b.com/i.png)'))
       .toBe('<p><a href="http://a.com" title="T">a</a> <img src="https://b.com/i.png" alt="b"></p>\n');
@@ -108,8 +123,6 @@ describe('headings', () => {
 describe('inputs that made marked 0.3 backtrack', () => {
   const size = 50000;
   const rep = (s, len) => s.repeat(Math.ceil(len / s.length)).slice(0, len);
-  // Deeply nested quotes and lists ('> > > …', '1. 1. 1. …') overflow the
-  // stack in marked 0.3 and in current marked alike, so they are not here.
   const cases = {
     brackets: () => rep('[', size), imageOpen: () => '![' + rep('a', size),
     linkSpaces: () => '[a](' + rep(' ', size), linkParens: () => '[a](' + rep('(', size),
@@ -132,7 +145,27 @@ describe('inputs that made marked 0.3 backtrack', () => {
   it.each(Object.keys(cases))('parses 50 kB of %s in well under a second', name => {
     const body = cases[name]();
     const start = performance.now();
-    marked.parse(body);
+    parseMarkdown(body);
     expect(performance.now() - start).toBeLessThan(1000);
+  });
+});
+
+describe('deeply nested input', () => {
+  // marked 0.3 recursed once per level and threw RangeError here.
+  it.each([
+    ['quotes', '> '.repeat(5000) + 'a', '<blockquote>'],
+    ['bullet lists', '- '.repeat(5000) + 'a', '<ul>'],
+    ['numbered lists', '1. '.repeat(5000) + 'a', '<ol>'],
+    ['emphasis', '*' + '**'.repeat(5000) + 'a', null]
+  ])('parses 5000 levels of %s without throwing', (name, body, tag) => {
+    const html = parseMarkdown(body);
+    expect(html).toContain('a');
+    if (tag) expect(html.split(tag).length - 1).toBe(5000);
+  });
+
+  // DOMPurify on jsdom slows down sharply with depth; browsers do not.
+  it('sanitizes 500 levels of nested quotes', () => {
+    const html = renderMarkdown('> '.repeat(500) + 'a');
+    expect(html.split('<blockquote>').length - 1).toBe(500);
   });
 });
