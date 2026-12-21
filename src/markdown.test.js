@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
-import renderMarkdown, { nestForBrowsers, parseMarkdown } from './markdown';
+import renderMarkdown, { nestForBrowsers, parseMarkdown, renderMarkdownInto } from './markdown';
 import fixtures from './markdown.fixtures.json';
 
 // markdown.fixtures.json holds article bodies with the HTML that marked
@@ -54,7 +54,51 @@ describe('rendering the same body again', () => {
   });
 });
 
-describe('raw HTML in article bodies', () => {
+describe('rendering into the page', () => {
+  it('replaces the element\'s children with the rendered body', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<p>old</p>';
+    renderMarkdownInto(el, '# One\n\n[x](https://a.test/) *y*');
+    expect(el.innerHTML).toBe(renderMarkdown('# One\n\n[x](https://a.test/) *y*'));
+    expect(el.innerHTML).toBe('<h1 id="one">One</h1>\n<p><a href="https://a.test/">x</a> <em>y</em></p>\n');
+    renderMarkdownInto(el, '');
+    expect(el.innerHTML).toBe('');
+  });
+
+  // Past the limit, a table's parts end up where a parser would not put them.
+  // jsdom's parser has no depth limit, so parsing that HTML again would show
+  // here as a rearranged table.
+  it('builds HTML nested past the limit without parsing it again', () => {
+    const q = '> '.repeat(509);
+    const body = `${q}| a | b |\n${q}|:--|---|\n${q}| c &amp; | [d](http://d.test "t") |`;
+    const html = nestForBrowsers(parseMarkdown(body));
+    expect(html).toContain('<thead>\n<tr>\n\n\n</tr><th style="text-align:left">a</th><th>b</th>');
+    expect(renderMarkdown(body, 0)).toBe(html);
+    expect(reserialize(html)).not.toBe(html);
+  });
+
+  // The expected HTML is what Chromium 161 (rule 1) and Firefox 162 (rule 0)
+  // build from the unchanged HTML.
+  it('places <br> past the limit the way each browser does', () => {
+    const body = '> '.repeat(511) + 'a  \nb\n\n' + '> '.repeat(513) + 'c';
+    const html = parseMarkdown(body);
+    const chromium = nestForBrowsers(html, 1);
+    const firefox = nestForBrowsers(html, 0);
+    expect(chromium).toContain('<blockquote>\n<p>a<br>b</p>\n</blockquote>');
+    expect(firefox).toContain('<blockquote>\n<p>ab</p><br>\n</blockquote>');
+    expect(renderMarkdown(body, 1)).toBe(chromium);
+    expect(renderMarkdown(body, 0)).toBe(firefox);
+  });
+
+  // jsdom keeps every level, so the detected rule is "no limit" and the HTML
+  // is parsed as it is.
+  it('leaves deep HTML to a parser without the limit', () => {
+    const body = '> '.repeat(600) + 'a  \nb';
+    const html = parseMarkdown(body);
+    expect(nestForBrowsers(html)).not.toBe(html);
+    expect(renderMarkdown(body)).toBe(html);
+  });
+});describe('raw HTML in article bodies', () => {
   it.each([
     ['<script>alert(1)</script>', '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>\n'],
     ['<img src=x onerror=alert(1)>', '<p>&lt;img src=x onerror=alert(1)&gt;</p>\n'],
@@ -255,19 +299,20 @@ describe('nestForBrowsers', () => {
     return max;
   };
 
-  it('leaves HTML nested up to 511 levels unchanged', () => {
+  // Depths count elements below <html>, as in innerHTML on a <div>.
+  it('leaves HTML nested up to 512 levels unchanged', () => {
     for (const f of fixtures) expect(nestForBrowsers(f.before)).toBe(f.before);
-    const html = parseMarkdown('> '.repeat(510) + 'a');
-    expect(openAtOnce(html)).toBe(511);
+    const html = parseMarkdown('> '.repeat(511) + 'a');
+    expect(openAtOnce(html)).toBe(512);
     expect(nestForBrowsers(html)).toBe(html);
   });
 
-  it('moves elements below depth 511 into the element at depth 510', () => {
-    // Quotes 511 to 513 and the paragraph all become children of quote 510;
+  it('moves elements below depth 512 into the element at depth 511', () => {
+    // Quotes 512 to 514 and the paragraph all become children of quote 511;
     // each quote keeps its own newlines.
-    expect(nestForBrowsers(parseMarkdown('> '.repeat(513) + 'x'))).toBe(
-      '<blockquote>\n'.repeat(510) + '<blockquote>\n\n</blockquote>'.repeat(3) + '<p>x</p>\n'
-      + '</blockquote>\n'.repeat(510)
+    expect(nestForBrowsers(parseMarkdown('> '.repeat(514) + 'x'))).toBe(
+      '<blockquote>\n'.repeat(511) + '<blockquote>\n\n</blockquote>'.repeat(3) + '<p>x</p>\n'
+      + '</blockquote>\n'.repeat(511)
     );
   });
 
@@ -276,16 +321,16 @@ describe('nestForBrowsers', () => {
     const body = n => '> '.repeat(n) + '[*[a](b)*](c)';
     const open = n => '<blockquote>\n'.repeat(n);
     const close = n => '</blockquote>\n'.repeat(n);
-    expect(parseMarkdown(body(508))).toBe(`${open(508)}<p><a href="c"><em><a href="b">a</a></em></a></p>\n${close(508)}`);
+    expect(parseMarkdown(body(509))).toBe(`${open(509)}<p><a href="c"><em><a href="b">a</a></em></a></p>\n${close(509)}`);
     // The outer link and the emphasis end where the inner link starts, and a
     // copy of the emphasis holds the inner link.
-    expect(nestForBrowsers(parseMarkdown(body(508)))).toBe(
-      `${open(508)}<p><a href="c"><em></em></a><em><a href="b">a</a></em></p>\n${close(508)}`
+    expect(nestForBrowsers(parseMarkdown(body(509)))).toBe(
+      `${open(509)}<p><a href="c"><em></em></a><em><a href="b">a</a></em></p>\n${close(509)}`
     );
-    // Two levels deeper, the paragraph is at depth 511 and everything in it
-    // moves up to the quote at depth 510.
-    expect(nestForBrowsers(parseMarkdown(body(510)))).toBe(
-      `${open(510)}<p></p><a href="c"></a><em></em><em></em><a href="b">a</a>\n${close(510)}`
+    // Two levels deeper, the paragraph is at depth 512 and everything in it
+    // moves up to the quote at depth 511.
+    expect(nestForBrowsers(parseMarkdown(body(511)))).toBe(
+      `${open(511)}<p></p><a href="c"></a><em></em><em></em><a href="b">a</a>\n${close(511)}`
     );
   });
 
@@ -295,7 +340,7 @@ describe('nestForBrowsers', () => {
       const start = performance.now();
       const out = nestForBrowsers(html);
       expect(performance.now() - start).toBeLessThan(3000);
-      expect(openAtOnce(out)).toBe(511);
+      expect(openAtOnce(out)).toBe(512);
       expect(out.length).toBe(html.length);
       expect(out.split('<li>').length).toBe(html.split('<li>').length);
       expect(out.split('<blockquote>').length).toBe(html.split('<blockquote>').length);

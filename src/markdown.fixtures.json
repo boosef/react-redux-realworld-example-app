@@ -666,5 +666,107 @@
     "body": "> - a > - b\n>   c >   d",
     "before": "<blockquote>\n<ul>\n<li>a - b\nc d</li>\n</ul>\n</blockquote>\n",
     "after": "<blockquote>\n<ul>\n<li>a - b\nc d</li>\n</ul>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-dash",
+    "body": "|\n-|\n",
+    "before": "<p>|\n-|</p>\n",
+    "after": "<p>|\n-|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-two-dashes-then-text",
+    "body": "|\n--|\nend|",
+    "before": "<p>|\n--|\nend|</p>\n",
+    "after": "<p>|\n--|\nend|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-text-dash",
+    "body": "|a\n-|\n",
+    "before": "<p>|a\n-|</p>\n",
+    "after": "<p>|a\n-|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-colon-dash",
+    "body": "|\n:-|\n",
+    "before": "<p>|\n:-|</p>\n",
+    "after": "<p>|\n:-|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-dash-pipe-dash",
+    "body": "|\n-|-\n",
+    "before": "<p>|\n-|-</p>\n",
+    "after": "<p>|\n-|-</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-indented",
+    "body": " |\n-|\nx",
+    "before": "<p> |\n-|\nx</p>\n",
+    "after": "<p> |\n-|\nx</p>\n"
+  },
+  {
+    "name": "regressions/table-two-pipes-dash",
+    "body": "||\n-|\n",
+    "before": "<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/table-pipe-after-text",
+    "body": "a |\n--|\n",
+    "before": "<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/table-no-leading-pipe",
+    "body": "a|b\n-|-\nc|d",
+    "before": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/table-leading-pipe-text",
+    "body": "|a|b\n-|-\n",
+    "before": "<table>\n<thead>\n<tr>\n<th></th>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th></th>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/separators-list-then-lone-separator",
+    "body": "* a\n\n ",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-numbered-list-then-lone-separator",
+    "body": "1. a\n\n ",
+    "before": "<ol>\n<li>a</li>\n</ol>\n<p> </p>\n",
+    "after": "<ol>\n<li>a</li>\n</ol>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-list-two-blank-lines-then-separator",
+    "body": "* a\n\n\n ",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-list-trailing-space-then-separator",
+    "body": "* a \n\n ",
+    "before": "<ul>\n<li>a  </li>\n</ul>\n",
+    "after": "<ul>\n<li>a  </li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/separators-list-then-space-separator",
+    "body": "* a\n\n  ",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-quoted-list-then-separator",
+    "body": "> * a\n>\n>  ",
+    "before": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<p> </p>\n</blockquote>\n",
+    "after": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<p> </p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-list-then-separator-then-text",
+    "body": "* a\n\n \nb",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> \nb</p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> \nb</p>\n"
   }
 ]

@@ -1,9 +1,9 @@
+import ArticleBody from './ArticleBody';
 import ArticleMeta from './ArticleMeta';
 import CommentContainer from './CommentContainer';
 import React from 'react';
 import agent from '../../agent';
 import { connect } from 'react-redux';
-import renderMarkdown from '../../markdown';
 import { ARTICLE_PAGE_LOADED, ARTICLE_PAGE_UNLOADED } from '../../constants/actionTypes';
 
 const mapStateToProps = state => ({
@@ -35,7 +35,6 @@ class Article extends React.Component {
       return null;
     }
 
-    const markup = { __html: renderMarkdown(this.props.article.body) };
     const canModify = this.props.currentUser &&
       this.props.currentUser.username === this.props.article.author.username;
     return (
@@ -57,7 +56,7 @@ class Article extends React.Component {
           <div className="row article-content">
             <div className="col-xs-12">
 
-              <div dangerouslySetInnerHTML={markup}></div>
+              <ArticleBody body={this.props.article.body} />
 
               <ul className="tag-list">
                 {

@@ -1175,7 +1175,7 @@ const listAt = (v, k) => {
   let x = cap.at < le[k] ? k : k + 1;
   let pos = cap.at < le[k] ? cap.at + 1 : lineStart(v, k + 1);
   for (;;) {
-    if (restIsWsAt(v, pos) || x >= last) return whole;
+    if (x >= last || (pos < le[x] && restIsWsAt(v, pos))) return whole;
     // Up to the next empty line, rule or possible link definition, lines
     // before the last line with text continue the list.
     const z = Math.min(nextIn(root, IN_LIST_STOP, x + 1), v.lastText);
@@ -1186,10 +1186,17 @@ const listAt = (v, k) => {
     }
     const y = skipEmpty(v, x + 1, last);
     const count = y - x;
-    if (isEmpty(v, y) || restIsWsAt(v, le[x])) return whole;
+    if (isEmpty(v, y)) return whole;
+    const blank = count >= 3 || (count === 2 && s.charAt(st[y]) !== ' ' && !isBulletLine(root, st[y], le[y], cap.indent));
+    // When only whitespace (such as a lone U+2028) is left, \s*$ matches
+    // already at line x's trailing whitespace; without any, the newline run
+    // is tried first and ends the list before that whitespace.
+    if (restIsWsAt(v, le[x])) {
+      if (blank && Math.max(pos, v.lastNonWs) >= le[x]) return { bull: cap.bull, indent: cap.indent, last: y - 1, tail: true };
+      return whole;
+    }
     const q = nonSpace(root)(st[y]);
     const hr = (q - st[y] === cap.indent || q === st[y]) && hrFrom(root, q, le[y]);
-    const blank = count >= 3 || (count === 2 && s.charAt(st[y]) !== ' ' && !isBulletLine(root, st[y], le[y], cap.indent));
     if (hr || blank || defAt(v, y)) return { bull: cap.bull, indent: cap.indent, last: y - 1, tail: true };
     x = y;
     pos = st[y] + 1;
@@ -1355,7 +1362,7 @@ const tableAt = (v, k, withPipes) => {
   let header;
   let align;
   let piped;
-  if (!withPipes && lead1 < e1 && pipeAt(lead1) < e1) {
+  if (!withPipes && lead1 < e1 && pipeAt(lead1 + 1) < e1) {
     const r = nextIndex(root, 'notDashColon')(lead2);
     const b = ns(r);
     if (r === lead2 || s.charAt(b) !== '|' || notAlign(b) < e2) return null;
@@ -2132,24 +2139,23 @@ export function parseMarkdown(body) {
 // ---------------------------------------------------------------------------
 // The browsers' nesting limit
 //
-// Browsers keep at most 512 elements open while parsing HTML, counting
-// <html> and <body>. An element that starts while more are open goes into
-// the parent of the current element instead, which is the open element at
-// depth 510; text still goes into the current element. So the DOM is never
-// more than 511 levels deep, but the parser still walks its list of open
-// elements at each new block. On HTML nested 100,000 levels deep that work
-// grows with the square of the depth (about 17 s for 50,000 nested quotes in
-// Chromium), and the page parses the HTML twice: once in DOMPurify and once
-// when React inserts DOMPurify's output.
+// Browsers keep at most 512 elements open while parsing HTML. The article
+// body is parsed as a fragment (innerHTML on a <div>), where only <html> is
+// open before it, as the app did with marked's HTML. An element that starts
+// while 512 are open below <html> goes into the parent of the current element
+// instead; text still goes into the current element. So the DOM is never more
+// than 512 levels deep (513 for <br>, <hr> and <img> in Chromium, see
+// parserRule), but the parser still walks its list of open elements at each
+// new block. On HTML nested 100,000 levels deep that work grows with the
+// square of the depth (about 17 s for 50,000 nested quotes in Chromium).
 //
-// When the HTML is nested deeper than that, nestForBrowsers builds the tree
-// the way the parser does and writes it out again. Parsing that HTML gives
-// the same page, without ever having more than 511 elements open. Only the
-// parser steps that this module's HTML can trigger are reproduced (the
-// limit, and the adoption of nested <a> elements, which link text inside
-// link text produces); on anything else the HTML is returned unchanged.
-
-const MAX_OPEN = 510; // open elements below <html> and <body>
+// When the HTML is nested deeper than that, buildTree arranges it the way the
+// parser does and appendTree builds those elements directly, without the
+// parser. nestForBrowsers writes the same tree out as HTML. Only the parser
+// steps that this module's HTML can trigger are reproduced (the limit, and
+// the adoption of nested <a> elements, which link text inside link text
+// produces); on anything else the browser parses the HTML itself.
+const MAX_OPEN = 511; // open elements below <html>
 const VOID = new Set(['br', 'hr', 'img']);
 const FORMATTING = new Set(['a', 'em', 'strong', 'code']);
 const HEADINGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
@@ -2185,7 +2191,7 @@ const maxDepth = html => {
   return max;
 };
 
-const buildTree = html => {
+const buildTree = (html, voidExtra) => {
   const root = { name: '', raw: '', kids: [], parent: null };
   const stack = [];
   const list = [];
@@ -2209,7 +2215,8 @@ const buildTree = html => {
   };
   const pInScope = () => ps.length > 0 && (ends.length === 0 || ps[ps.length - 1] > ends[ends.length - 1]);
   const insert = node => {
-    const parent = stack.length > MAX_OPEN ? top().parent : top();
+    const limit = VOID.has(node.name) ? MAX_OPEN + voidExtra : MAX_OPEN;
+    const parent = stack.length > limit ? top().parent : top();
     node.parent = parent;
     if (parent.kids) parent.kids.push(node); else parent.kids = [node];
   };
@@ -2357,20 +2364,96 @@ const writeTree = root => {
   return out;
 };
 
-export function nestForBrowsers(html) {
+export function nestForBrowsers(html, voidExtra = 0) {
   if (maxDepth(html) <= MAX_OPEN + 1) return html;
-  const root = buildTree(html);
+  const root = buildTree(html, voidExtra);
   return root ? writeTree(root) : html;
 }
-// The article page renders again on every store update (comments loading,
-// for example) with the same body, so the last result is kept.
-let lastBody = {};
-let lastHtml;
 
-export default function renderMarkdown(body) {
-  if (body !== lastBody) {
-    lastHtml = DOMPurify.sanitize(nestForBrowsers(parseMarkdown(body)));
-    lastBody = body;
+// Chromium lets <br>, <hr> and <img> start one level deeper than other
+// elements (while 512 are open below <html>); Firefox does not. Which rule
+// this browser follows is read once from a small probe: 0 for Firefox's, 1
+// for Chromium's, null for a parser that does neither (jsdom has no limit),
+// where HTML is left for the parser to arrange.
+let detectedRule;
+const parserRule = () => {
+  if (detectedRule === undefined) {
+    const div = document.implementation.createHTMLDocument('').createElement('div');
+    div.innerHTML = '<div>'.repeat(MAX_OPEN + 1) + '<br><span></span>';
+    const depth = el => {
+      let d = 0;
+      for (let n = el; n && n !== div; n = n.parentNode) d++;
+      return d;
+    };
+    const br = depth(div.querySelector('br'));
+    const span = depth(div.querySelector('span'));
+    detectedRule = span === MAX_OPEN + 1 && (br === span || br === span + 1) ? br - span : null;
   }
-  return lastHtml;
+  return detectedRule;
+};
+// Builds the tree from buildTree as DOM nodes in el. Written out as HTML,
+// that tree does not always parse back to itself: past the limit, table
+// parts can end up where a parser would not put them (a <th> straight in a
+// <thead>, say), and parsing again would rearrange them.
+const appendTree = (el, root) => {
+  const doc = el.ownerDocument;
+  // A <template> parses a lone table part, and decodes entities in text.
+  const tpl = doc.createElement('template');
+  const make = n => {
+    if (typeof n === 'string') {
+      if (n.indexOf('&') === -1) return doc.createTextNode(n);
+      tpl.innerHTML = n;
+      return doc.createTextNode(tpl.content.textContent);
+    }
+    if (n.raw === OPEN.get(n.name)) return doc.createElement(n.name);
+    tpl.innerHTML = n.raw;
+    return tpl.content.firstChild;
+  };
+  const work = [[root, el]];
+  while (work.length) {
+    const [n, parent] = work.pop();
+    if (!n.kids) continue;
+    for (const kid of n.kids) {
+      const node = make(kid);
+      parent.appendChild(node);
+      if (typeof kid !== 'string') work.push([kid, node]);
+    }
+  }
+};
+// The cleaned body as a fragment. Nothing is written out and parsed again:
+// a second parse would arrange content nested past the browsers' limit
+// differently from the old app, which parsed marked's HTML once, as
+// innerHTML on a <div>.
+const sanitizedFragment = (body, rule) => {
+  const html = parseMarkdown(body);
+  const depth = maxDepth(html);
+  // DOMPurify parses a string as a whole document, where <html> and <body>
+  // are open, one more than under a <div>. Up to this depth neither parse
+  // reaches the limit, so both arrange the HTML the same way.
+  if (depth <= MAX_OPEN) return DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true });
+  // Deeper, the body is arranged as under a <div> first, in a document that
+  // loads and runs nothing, and DOMPurify cleans a copy of that tree.
+  const div = document.implementation.createHTMLDocument('').createElement('div');
+  if (depth > MAX_OPEN + 1 && rule === undefined) rule = parserRule();
+  const root = depth > MAX_OPEN + 1 && rule !== null ? buildTree(html, rule) : null;
+  if (root) appendTree(div, root); else div.innerHTML = html;
+  const copy = DOMPurify.sanitize(div, { RETURN_DOM_FRAGMENT: true }).firstChild;
+  const fragment = copy.ownerDocument.createDocumentFragment();
+  while (copy.firstChild) fragment.appendChild(copy.firstChild);
+  return fragment;
+};
+
+// Replaces the children of el with the rendered body. `rule` overrides the
+// detected nesting rule (see parserRule), for tests.
+export function renderMarkdownInto(el, body, rule) {
+  const fragment = sanitizedFragment(body, rule);
+  el.textContent = '';
+  el.appendChild(el.ownerDocument.adoptNode(fragment));
+}
+
+// The rendered body as HTML.
+export default function renderMarkdown(body, rule) {
+  const div = document.implementation.createHTMLDocument('').createElement('div');
+  div.appendChild(div.ownerDocument.adoptNode(sanitizedFragment(body, rule)));
+  return div.innerHTML;
 }

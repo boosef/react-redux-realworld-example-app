@@ -11,8 +11,16 @@ advisories and is no longer maintained. They are now rendered by
    their generated ids, code blocks keep their `lang-` class, table cells keep
    `style="text-align:…"`, and links with `javascript:`, `vbscript:` or
    `data:` URLs are reduced to their text.
-2. DOMPurify 3.5.2 cleans that HTML before React inserts it.
-
+2. DOMPurify 3.5.2 cleans the result before it reaches the page, and
+   `src/components/Article/ArticleBody.js` inserts the cleaned elements.
+   Nothing is written out and parsed a second time. For ordinary articles
+   DOMPurify parses the HTML once and returns elements; deeper than about
+   510 levels the HTML is first arranged the way the old app's
+   `dangerouslySetInnerHTML` arranged it (in a document that loads and runs
+   nothing), and DOMPurify cleans a copy of that tree. Earlier versions of
+   this change had DOMPurify write its result back out as HTML, and React
+   then parsed it again; past about 508 levels of nesting, that second parse
+   arranged the page differently from the old app.
 An earlier version of this change configured current marked (18.x) to
 imitate 0.3.19. Review found inputs where it did not (link definitions inside
 lists, emphasis and email edge cases, escapes), so it was replaced by the
@@ -32,13 +40,13 @@ unsafe or slow:
   of the depth. The port reads the original text at every level through line
   offsets, so a level costs time in proportion to its own lines.
 - Browsers keep at most 512 elements open while parsing HTML; an element that
-  starts deeper is attached at the deepest allowed level, so the page is never
-  more than 511 levels deep. Chromium and Firefox do that work slowly on HTML
-  nested tens of thousands of levels deep. When the HTML is nested deeper than
-  511 levels, the port writes it out already arranged the way the browser
-  would arrange it (`nestForBrowsers` in `src/markdown.js`), so the page is
-  the same and the browser skips the slow path. Below that depth the HTML is
-  passed on unchanged.
+  starts deeper is attached at the deepest allowed level. Chromium and
+  Firefox do that work slowly on HTML nested tens of thousands of levels
+  deep. When the HTML is nested deeper than browsers allow, the port builds
+  the elements directly, already arranged the way the browser's parser
+  would arrange them (`nestForBrowsers` and `appendTree` in
+  `src/markdown.js`), so the page is the same and the browser skips the slow
+  path. Below that depth the HTML is parsed by the browser unchanged.
 
 ## Differences from marked 0.3.19
 
@@ -114,9 +122,11 @@ sees the alt text in both cases.
 
 ### 5. HTML is re-serialized (invisible)
 
-DOMPurify parses the HTML and writes it back out, so characters that marked
-escaped in text are written as themselves where HTML allows it. The page
-(the DOM) is identical.
+The app builds the article from the cleaned elements, so the page (the DOM)
+is identical. Where the HTML is compared as text (`renderMarkdown` in
+`src/markdown.js`, used by the tests and the fixtures), it is the cleaned
+elements written back out, so characters that marked escaped in text appear
+as themselves where HTML allows it.
 
 | Markdown | Before | After |
 | --- | --- | --- |
@@ -134,9 +144,10 @@ escaped in text are written as themselves where HTML allows it. The page
 
 In Node, 0.3.19 overflowed at about 4,400 nested quotes, 2,500 nested list
 markers and 12,500 nested emphasis markers; in Chromium the article page went
-blank at 5,000 quotes and 2,500 list markers. Where it does not overflow, the
-output is the same.
-
+blank at 5,000 quotes and 2,500 list markers. Where 0.3.19 does not
+overflow, the port's HTML is the same byte for byte, and the article page is
+built from it the way the old app built it, so readers see the same page at
+any depth (checked in Chromium and Firefox; see below).
 #### Time to display, compared with 0.3.19
 
 The built app was loaded in headless Chromium and Firefox with one article
@@ -177,7 +188,7 @@ Two kinds of article are still slower than they need to be:
   extra time is DOMPurify walking every element, which 0.3.19 did not have.
 - Nesting tens of thousands of levels deep takes seconds, rising in
   proportion to the depth (about 2.4–8 s at 100,000 levels). The page itself
-  is never deeper than 511 levels (see `nestForBrowsers` above); the time
+  is never deeper than the browsers' limit (see above); the time
   goes to DOMPurify and the browser building 100,000 elements. Parsing
   100,000 levels takes well under a second in Node. Displaying such an
   article in under a second would need a limit on depth, which would change
@@ -206,10 +217,13 @@ Both only slow the page showing that article. Ordinary articles (a few kB to
 
 ## How this was checked
 
-- `src/markdown.fixtures.json`: 110 article bodies with the HTML marked
+- `src/markdown.fixtures.json`: 127 article bodies with the HTML marked
   0.3.19 produced for them: 60 real-looking posts, edge cases and injection
   attempts, 35 regression inputs found in review (link definitions, emails,
-  escapes, nested emphasis) and 15 inputs with line separators.
+  escapes, nested emphasis), 15 inputs with line separators, and 17 table
+  and list shapes from the third review (a line with one `|` above a
+  separator row such as `-|` or `--|`, and lists followed by a blank line
+  and a last line holding only a line or paragraph separator).
   `src/markdown.test.js` checks that the parser matches 0.3.19 byte for
   byte, that the page is the same after DOMPurify, and that only the
   fixtures listed above differ.
@@ -222,7 +236,12 @@ Both only slow the page showing that article. Ordinary articles (a few kB to
   mix line separators into quotes, lists, code, tables, link definitions and
   HTML: no differences. It was also compared with the earlier,
   already-matching version on about 9.7 million documents, including long
-  runs of nested quotes, lists and indentation: no differences.
+  runs of nested quotes, lists and indentation: no differences. After the
+  third review's fixes, every document up to a given length over table and
+  list alphabets (about 19 million) and about 11.3 million random documents
+  in eleven families were compared with 0.3.19: no differences other than
+  difference 2. The same enumeration finds both defects that review reported
+  in the version before the fixes.
 - 37 inputs that made the old rules backtrack are parsed at 50 kB each in
   the unit tests, each well under a second. A first port of the old regular
   expressions needed over 15 s on some of them.
@@ -232,10 +251,17 @@ Both only slow the page showing that article. Ordinary articles (a few kB to
   with a 3 s budget each, many times their usual time. Unit tests also parse
   5,000 levels of nested quotes, bullet lists, numbered lists and emphasis,
   and 100,000 levels of quotes and lists.
-- `nestForBrowsers` was checked in Chromium and Firefox on 7,000 generated
-  documents nested past 511 levels: the page built from its output was the
-  same as the page built from the unchanged HTML in every case.
-- The built app was loaded in headless Chromium and Firefox with every body
+- Content nested past the browsers' limit was compared in Chromium 161 and
+  Firefox 162 with each browser's own parse of the same HTML, inserted the
+  way the old app inserted it. 3,000 generated documents nested 505 to
+  about 1,400 levels deep (links inside link text, emphasis, tables, code,
+  headings, lists and quotes at every level), and 568 deep cases loaded in
+  the built app (tables and link text at depths 500 to 5,000, and the third
+  review's cases) matched in every case in both browsers, element for
+  element. The previous version, which had DOMPurify write the HTML out and
+  React parse it again, matched in 16 of the 568; in the rest, content past
+  about 508 levels was arranged differently (tables lost their layout, and
+  some text moved).- The built app was loaded in headless Chromium and Firefox with every body
   in the tables above, link definitions in lists and email edge cases. All
   rendered without page errors, and the text matched 0.3.19 wherever 0.3.19
   could render it.
