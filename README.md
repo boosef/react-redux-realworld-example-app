@@ -25,7 +25,7 @@ npm start           # dev server at http://localhost:4100
 npm run build       # production build in build/
 npm run preview     # serve that build at http://localhost:4100
 npm test            # unit tests (Vitest)
-npm run lint        # ESLint
+npm run lint        # ESLint with Create React App's rules; warnings fail
 ```
 
 The local web server uses port 4100 instead of the usual 3000 to avoid conflicts with backends like Node or Rails. To change it, edit `server.port` in `vite.config.mjs`.
