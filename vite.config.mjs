@@ -36,7 +36,17 @@ export default defineConfig(({ command }) => ({
   },
   build: {
     outDir: 'build',
-    sourcemap: true
+    sourcemap: true,
+    rolldownOptions: {
+      output: {
+        // The minifier's compress step rewrites DOMPurify's argument-copying
+        // loop (`unapply`) as `[...arguments].slice(1)`, which is several
+        // times slower in V8. DOMPurify calls it for every element it cleans,
+        // so long articles rendered hundreds of milliseconds slower. Names
+        // are still mangled and whitespace removed.
+        minify: { compress: false, mangle: true, codegen: { removeWhitespace: true } }
+      }
+    }
   },
   test: {
     include: ['src/**/*.test.js'],

@@ -19,7 +19,7 @@ lists, emphasis and email edge cases, escapes), so it was replaced by the
 port and the `marked` dependency was removed.
 
 The port keeps 0.3.19's rules, but not its implementation where that was
-unsafe:
+unsafe or slow:
 
 - Rules whose regular expressions backtracked on crafted input are linear
   scans that give the same result. Where a rule needed "the next closing
@@ -27,6 +27,18 @@ unsafe:
 - 0.3.19 recursed once per level of nesting (quotes, lists, emphasis, link
   text). The port keeps nesting on explicit stacks, so deep nesting cannot
   overflow the call stack.
+- 0.3.19 copied the rest of the text at every level of a quote or list
+  (removing `> ` or the item's indentation), so the work grew with the square
+  of the depth. The port reads the original text at every level through line
+  offsets, so a level costs time in proportion to its own lines.
+- Browsers keep at most 512 elements open while parsing HTML; an element that
+  starts deeper is attached at the deepest allowed level, so the page is never
+  more than 511 levels deep. Chromium and Firefox do that work slowly on HTML
+  nested tens of thousands of levels deep. When the HTML is nested deeper than
+  511 levels, the port writes it out already arranged the way the browser
+  would arrange it (`nestForBrowsers` in `src/markdown.js`), so the page is
+  the same and the browser skips the slow path. Below that depth the HTML is
+  passed on unchanged.
 
 ## Differences from marked 0.3.19
 
@@ -57,10 +69,14 @@ longer scrolls to that heading. Other ids (`# Summary` → `id="summary"`,
 | --- | --- | --- |
 | ``![x](javascript:alert`1`)`` | ``<p><img src="javascript:alert`1`" alt="x"></p>`` | `<p>x</p>` |
 | ``![x](vbscript:alert`1`)`` | ``<p><img src="vbscript:alert`1`" alt="x"></p>`` | `<p>x</p>` |
+| `![x](javascript:%)` | `<p><img src="javascript:%" alt="x"></p>` | `<p>x</p>` |
 
 marked 0.3 removed script URLs from links but not from images. Browsers do
 not run a script URL in `img src`, so before this change the reader saw a
 broken image; now they see the alt text. `data:` images are kept, as before.
+
+A URL that cannot be decoded (a stray `%`, as in the last row) is treated as
+blocked, the same way 0.3.19 treated such a URL in a link.
 
 ### 3. Email addresses in angle brackets are no longer entity-encoded (invisible)
 
@@ -108,7 +124,7 @@ escaped in text are written as themselves where HTML allows it. The page
 | `What's "new"` | `<p>What&#39;s &quot;new&quot;</p>` | `<p>What's "new"</p>` |
 | `<a href="x">` | `<p>&lt;a href=&quot;x&quot;&gt;</p>` | `<p>&lt;a href="x"&gt;</p>` |
 
-### 6. Deeply nested input renders instead of failing (safer)
+### 6. Deeply nested input renders instead of failing, and large input is faster (safer)
 
 | Markdown | Before | After |
 | --- | --- | --- |
@@ -117,15 +133,58 @@ escaped in text are written as themselves where HTML allows it. The page
 | `*` + `**` repeated 12,500 times + `a` | same error | nested `<strong>`, the same text 0.3.19 gives at depths it can handle |
 
 In Node, 0.3.19 overflowed at about 4,400 nested quotes, 2,500 nested list
-markers and 12,500 nested emphasis markers. Where it does not overflow, the
+markers and 12,500 nested emphasis markers; in Chromium the article page went
+blank at 5,000 quotes and 2,500 list markers. Where it does not overflow, the
 output is the same.
 
-Very deep nesting is still slow to display, because the browser lays out
-thousands of nested elements: in headless Chromium, 5,000 nested quotes took
-about 0.8 s and 10,000 nested list markers or 20,000 quotes about 4–6 s.
-Parsing itself is fast (5,000 levels in under 0.2 s in Node); the time goes
-to DOMPurify and layout. An article like that only slows its own page, and
-before this change it did not display at all.
+#### Time to display, compared with 0.3.19
+
+The built app was loaded in headless Chromium and Firefox with one article
+body at a time, once with marked 0.3.19 and once with this change, and timed
+from opening the article until its body was on the page. Medians of several
+runs, in seconds; "blank" means the page failed with `RangeError`.
+
+| Article body | Size | 0.3.19 Chromium | Now Chromium | 0.3.19 Firefox | Now Firefox |
+| --- | --- | --- | --- | --- | --- |
+| Ordinary article | 50 kB | 0.05 | 0.08 | 0.08 | 0.10 |
+| `*` + `**` × 10,000 | 20 kB | 0.39 | 0.10 | 0.30 | 0.09 |
+| `> ` × 5,000 | 10 kB | blank | 0.15 | 0.31 | 0.22 |
+| `- ` × 2,500 | 5 kB | blank | 0.20 | 0.28 | 0.27 |
+| 400 lines, each indented two more spaces | 164 kB | 3.23 | 0.10 | 3.15 | 0.10 |
+| 450 such lines | 207 kB | 5.04 | 0.10 | 5.02 | 0.12 |
+| 50 kB of lines starting with `<` | 50 kB | 1.35 | 0.23 | 1.31 | 0.30 |
+| 100 kB of lines starting with `<` | 100 kB | 4.95 | 0.40 | 4.90 | 0.56 |
+| `- a` × 40,000 | 160 kB | 0.80 | 0.95 | 0.81 | 1.04 |
+| `- ` × 42,000 (empty items) | 126 kB | 0.60 | 0.76 | 0.60 | 0.83 |
+| `- w1` … `- w45000` under a heading | 394 kB | 0.95 | 1.18 | 0.99 | 1.37 |
+| `- ` × 170,000 (empty items) | 510 kB | 2.31 | 2.70 | 2.34 | 3.22 |
+
+Inputs 0.3.19 could not display at all, now:
+
+| Article body | Now Chromium | Now Firefox | 0.3.19 failed after (Chromium / Firefox) |
+| --- | --- | --- | --- |
+| `*` + `**` × 25,000 | 0.22 | 0.16 | 1.7 / 1.5 |
+| `> ` × 20,000 | 0.52 | 0.70 | 2.0 / 2.1 |
+| `- ` × 10,000 | 0.71 | 0.77 | 1.4 / 1.6 |
+| `> ` × 50,000 | 1.2 | 1.7 | 5.6 / 7.3 |
+| `> ` × 100,000 (200 kB) | 2.4 | 3.4 | 11.4 / 15.1 |
+| `- ` × 100,000 (200 kB) | 6.8 | 7.9 | 18.6 / 42.2 |
+
+Two kinds of article are still slower than they need to be:
+
+- Very long flat lists display 15–40 % slower than with 0.3.19 (0.15–0.9 s
+  more for 40,000–170,000 items). Parsing them takes a few milliseconds; the
+  extra time is DOMPurify walking every element, which 0.3.19 did not have.
+- Nesting tens of thousands of levels deep takes seconds, rising in
+  proportion to the depth (about 2.4–8 s at 100,000 levels). The page itself
+  is never deeper than 511 levels (see `nestForBrowsers` above); the time
+  goes to DOMPurify and the browser building 100,000 elements. Parsing
+  100,000 levels takes well under a second in Node. Displaying such an
+  article in under a second would need a limit on depth, which would change
+  what it shows, so there is none.
+
+Both only slow the page showing that article. Ordinary articles (a few kB to
+50 kB) display in the same time as before, within about 30 ms.
 
 ## Unchanged on purpose
 
@@ -140,34 +199,43 @@ before this change it did not display at all.
 - Emphasis, email and escape edge cases render as they did, for example
   `Contact _team@example.test` links `_team@example.test` including the
   underscore.
-- Nesting that deepens by one level on each line (`> a`, `>> a`,
-  `>>> a`, …, or list items indented two more spaces each line) still costs
-  time that grows faster than the input, because each level re-reads the
-  lines below it, as 0.3.19 did. The port is faster: for 400 such lines
-  (160 kB) of indented list items it takes about 0.9 s in Node, where 0.3.19
-  took about 8.6 s; 800 lines (640 kB) take about 6 s, where 0.3.19 had not
-  finished after 100 s.
+- Line and paragraph separators (U+2028, U+2029) behave as they did.
+  0.3.19's clean-up steps treated them as line ends, so inside a quote
+  `> a`, a separator, `> b` on one line shows `a`, the separator and `b`;
+  its block rules did not, so a table row that contains one ends the table.
 
 ## How this was checked
 
-- `src/markdown.fixtures.json`: 95 article bodies with the HTML marked
+- `src/markdown.fixtures.json`: 110 article bodies with the HTML marked
   0.3.19 produced for them: 60 real-looking posts, edge cases and injection
-  attempts, and 35 regression inputs found in review (link definitions,
-  emails, escapes, nested emphasis). `src/markdown.test.js` checks that the
-  parser matches 0.3.19 byte for byte, that the page is the same after
-  DOMPurify, and that only the fixtures listed above differ.
+  attempts, 35 regression inputs found in review (link definitions, emails,
+  escapes, nested emphasis) and 15 inputs with line separators.
+  `src/markdown.test.js` checks that the parser matches 0.3.19 byte for
+  byte, that the page is the same after DOMPurify, and that only the
+  fixtures listed above differ.
 - Randomized comparison against marked 0.3.19 on about 5.9 million generated
   documents in five families (article-like documents mixing every block and
   inline rule; random strings over markdown punctuation; bracket and link
   syntax; Unicode and case-folding characters; nested block structure): no
-  parser differences.
+  parser differences. The final parser was compared with 0.3.19 again on
+  about 10 million documents in nine families, the five above and four that
+  mix line separators into quotes, lists, code, tables, link definitions and
+  HTML: no differences. It was also compared with the earlier,
+  already-matching version on about 9.7 million documents, including long
+  runs of nested quotes, lists and indentation: no differences.
 - 37 inputs that made the old rules backtrack are parsed at 50 kB each in
   the unit tests, each well under a second. A first port of the old regular
   expressions needed over 15 s on some of them.
-- Unit tests parse 5,000 levels of nested quotes, bullet lists, numbered
-  lists and emphasis without error.
-- The built app was loaded in headless Chromium and Firefox with articles
-  containing deep nesting (up to 50,000 emphasis markers, 20,000 quotes,
-  10,000 list markers), link definitions in lists and email edge cases. All
+- 25 large and adversarial bodies from 2 kB to 510 kB (most rows of the
+  first table above, 20,000-level quotes, 200 kB of `<` lines, and deep
+  nesting or long tags full of line separators) are parsed in the unit tests
+  with a 3 s budget each, many times their usual time. Unit tests also parse
+  5,000 levels of nested quotes, bullet lists, numbered lists and emphasis,
+  and 100,000 levels of quotes and lists.
+- `nestForBrowsers` was checked in Chromium and Firefox on 7,000 generated
+  documents nested past 511 levels: the page built from its output was the
+  same as the page built from the unchanged HTML in every case.
+- The built app was loaded in headless Chromium and Firefox with every body
+  in the tables above, link definitions in lists and email edge cases. All
   rendered without page errors, and the text matched 0.3.19 wherever 0.3.19
   could render it.

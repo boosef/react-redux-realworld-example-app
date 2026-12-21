@@ -576,5 +576,95 @@
     "body": "***a** b*",
     "before": "<p><strong>*a</strong> b*</p>\n",
     "after": "<p><strong>*a</strong> b*</p>\n"
+  },
+  {
+    "name": "regressions/separators-tab-before-separator",
+    "body": "\t ",
+    "before": "<p> </p>\n",
+    "after": "<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-spaces-around-separators",
+    "body": "  \n\n  \n\nText   \nmore",
+    "before": "<p> </p>\n<p> </p>\n<p>Text \nmore</p>\n",
+    "after": "<p> </p>\n<p> </p>\n<p>Text \nmore</p>\n"
+  },
+  {
+    "name": "regressions/separators-quote-marker-after-separator",
+    "body": "> >",
+    "before": "<blockquote>\n<p> </p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p> </p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-quote-lines-joined-by-separator",
+    "body": "> a > b",
+    "before": "<blockquote>\n<p>a b</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>a b</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-nested-quotes-with-separators",
+    "body": "> > a > > b  >  c",
+    "before": "<blockquote>\n<blockquote>\n<p>a b  c</p>\n</blockquote>\n</blockquote>\n",
+    "after": "<blockquote>\n<blockquote>\n<p>a b  c</p>\n</blockquote>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-list-indent-after-separator",
+    "body": "- a\n  b    c",
+    "before": "<ul>\n<li>a\nb  c</li>\n</ul>\n",
+    "after": "<ul>\n<li>a\nb  c</li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/separators-code-indent-after-separator",
+    "body": "    a       b",
+    "before": "<pre><code>a   b\n</code></pre>",
+    "after": "<pre><code>a   b\n</code></pre>"
+  },
+  {
+    "name": "regressions/separators-fence-in-quote-after-separator",
+    "body": "> ```\n> x >   ```\n",
+    "before": "<blockquote>\n<pre><code>x \n</code></pre></blockquote>\n",
+    "after": "<blockquote>\n<pre><code>x \n</code></pre></blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-heading-in-quote-after-separator",
+    "body": "> # a > #",
+    "before": "<blockquote>\n<h1 id=\"a-\">a </h1>\n</blockquote>\n",
+    "after": "<blockquote>\n<h1 id=\"a-\">a </h1>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-definition-in-quote-with-separators",
+    "body": "> [a > b]: /u \"t > \"\n>\n> [a b]",
+    "before": "<blockquote>\n<p>[a b]</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>[a b]</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-html-attribute-in-quote-after-separator",
+    "body": "> <b > x=\"1\">\n",
+    "before": "<blockquote>\n<p>&lt;b x=&quot;1&quot;&gt;</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>&lt;b x=\"1\"&gt;</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-loose-list-with-separator",
+    "body": "- a\n\n  b >\n",
+    "before": "<ul>\n<li><p>a</p>\n<p>b &gt;</p>\n</li>\n</ul>\n",
+    "after": "<ul>\n<li><p>a</p>\n<p>b &gt;</p>\n</li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/separators-quote-ending-in-separator",
+    "body": "> a\n>\n> b > ",
+    "before": "<blockquote>\n<p>a</p>\n<p>b </p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>a</p>\n<p>b </p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-table-row-with-separator",
+    "body": "> | a | b |\n> |---|---|\n> | c > | d |",
+    "before": "<blockquote>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>| c | d |</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>| c | d |</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-quoted-list-with-separators",
+    "body": "> - a > - b\n>   c >   d",
+    "before": "<blockquote>\n<ul>\n<li>a - b\nc d</li>\n</ul>\n</blockquote>\n",
+    "after": "<blockquote>\n<ul>\n<li>a - b\nc d</li>\n</ul>\n</blockquote>\n"
   }
 ]
