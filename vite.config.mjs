@@ -21,8 +21,8 @@ const jsxInJs = command => ({
 
 export default defineConfig(({ command }) => ({
   plugins: [jsxInJs(command), react()],
-  // Code written for webpack 3 reads `global` (src/agent.js,
-  // src/components/Home/index.js), which webpack mapped to window.
+  // Code written for webpack 3 reads `global` (src/components/Home/index.js),
+  // which webpack mapped to window.
   define: {
     global: 'globalThis'
   },
@@ -36,7 +36,17 @@ export default defineConfig(({ command }) => ({
   },
   build: {
     outDir: 'build',
-    sourcemap: true
+    sourcemap: true,
+    rolldownOptions: {
+      output: {
+        // The minifier's compress step rewrites DOMPurify's argument-copying
+        // loop (`unapply`) as `[...arguments].slice(1)`, which is several
+        // times slower in V8. DOMPurify calls it for every element it cleans,
+        // so long articles rendered hundreds of milliseconds slower. Names
+        // are still mangled and whitespace removed.
+        minify: { compress: false, mangle: true, codegen: { removeWhitespace: true } }
+      }
+    }
   },
   test: {
     include: ['src/**/*.test.js'],

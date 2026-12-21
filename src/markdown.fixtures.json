@@ -1,0 +1,772 @@
+[
+  {
+    "name": "realistic/e2e-article",
+    "body": "# Dragons\n\nTraining a dragon takes *patience* and **trust**.\n\n- feed it\n- fly it\n\n[Read more](https://example.com/dragons)\n\n`saddle()`\n\n<script>window.injected = true</script>",
+    "before": "<h1 id=\"dragons\">Dragons</h1>\n<p>Training a dragon takes <em>patience</em> and <strong>trust</strong>.</p>\n<ul>\n<li>feed it</li>\n<li>fly it</li>\n</ul>\n<p><a href=\"https://example.com/dragons\">Read more</a></p>\n<p><code>saddle()</code></p>\n<p>&lt;script&gt;window.injected = true&lt;/script&gt;</p>\n",
+    "after": "<h1 id=\"dragons\">Dragons</h1>\n<p>Training a dragon takes <em>patience</em> and <strong>trust</strong>.</p>\n<ul>\n<li>feed it</li>\n<li>fly it</li>\n</ul>\n<p><a href=\"https://example.com/dragons\">Read more</a></p>\n<p><code>saddle()</code></p>\n<p>&lt;script&gt;window.injected = true&lt;/script&gt;</p>\n"
+  },
+  {
+    "name": "realistic/seed-how-to-train",
+    "body": "Ever wonder how?\n\nIt takes a Jacobian",
+    "before": "<p>Ever wonder how?</p>\n<p>It takes a Jacobian</p>\n",
+    "after": "<p>Ever wonder how?</p>\n<p>It takes a Jacobian</p>\n"
+  },
+  {
+    "name": "realistic/post-intro-redux",
+    "body": "# Getting started with Redux\n\nRedux is a *predictable* state container for JavaScript apps. It helps you write applications that behave consistently.\n\n## Installation\n\n```bash\nnpm install --save redux react-redux\n```\n\n## Core ideas\n\n1. The state of your whole app is stored in a single **store**.\n2. The only way to change the state is to emit an *action*.\n3. Changes are made with pure functions called reducers.\n\n> \"Make it work, make it right, make it fast.\" — Kent Beck\n\nHere is a reducer:\n\n```js\nfunction counter(state = 0, action) {\n  switch (action.type) {\n    case 'INCREMENT':\n      return state + 1;\n    default:\n      return state;\n  }\n}\n```\n\nSee the [docs](https://redux.js.org \"Redux docs\") or email me at jake@example.com.\n\n---\n\nThanks for reading! Visit www.example.com for more.\n",
+    "before": "<h1 id=\"getting-started-with-redux\">Getting started with Redux</h1>\n<p>Redux is a <em>predictable</em> state container for JavaScript apps. It helps you write applications that behave consistently.</p>\n<h2 id=\"installation\">Installation</h2>\n<pre><code class=\"lang-bash\">npm install --save redux react-redux\n</code></pre>\n<h2 id=\"core-ideas\">Core ideas</h2>\n<ol>\n<li>The state of your whole app is stored in a single <strong>store</strong>.</li>\n<li>The only way to change the state is to emit an <em>action</em>.</li>\n<li>Changes are made with pure functions called reducers.</li>\n</ol>\n<blockquote>\n<p>&quot;Make it work, make it right, make it fast.&quot; — Kent Beck</p>\n</blockquote>\n<p>Here is a reducer:</p>\n<pre><code class=\"lang-js\">function counter(state = 0, action) {\n  switch (action.type) {\n    case &#39;INCREMENT&#39;:\n      return state + 1;\n    default:\n      return state;\n  }\n}\n</code></pre>\n<p>See the <a href=\"https://redux.js.org\" title=\"Redux docs\">docs</a> or email me at <a href=\"mailto:jake@example.com\">jake@example.com</a>.</p>\n<hr>\n<p>Thanks for reading! Visit <a href=\"http://www.example.com\">www.example.com</a> for more.</p>\n",
+    "after": "<h1 id=\"getting-started-with-redux\">Getting started with Redux</h1>\n<p>Redux is a <em>predictable</em> state container for JavaScript apps. It helps you write applications that behave consistently.</p>\n<h2 id=\"installation\">Installation</h2>\n<pre><code class=\"lang-bash\">npm install --save redux react-redux\n</code></pre>\n<h2 id=\"core-ideas\">Core ideas</h2>\n<ol>\n<li>The state of your whole app is stored in a single <strong>store</strong>.</li>\n<li>The only way to change the state is to emit an <em>action</em>.</li>\n<li>Changes are made with pure functions called reducers.</li>\n</ol>\n<blockquote>\n<p>\"Make it work, make it right, make it fast.\" — Kent Beck</p>\n</blockquote>\n<p>Here is a reducer:</p>\n<pre><code class=\"lang-js\">function counter(state = 0, action) {\n  switch (action.type) {\n    case 'INCREMENT':\n      return state + 1;\n    default:\n      return state;\n  }\n}\n</code></pre>\n<p>See the <a href=\"https://redux.js.org\" title=\"Redux docs\">docs</a> or email me at <a href=\"mailto:jake@example.com\">jake@example.com</a>.</p>\n<hr>\n<p>Thanks for reading! Visit <a href=\"http://www.example.com\">www.example.com</a> for more.</p>\n"
+  },
+  {
+    "name": "realistic/post-travel",
+    "body": "## Three days in Lisbon\n\nWe arrived on a Tuesday. The city was **warm**, the trams were *slow*, and the pastéis de nata were perfect.\n\n![Tram 28](https://images.example.com/tram-28.jpg \"Tram 28 in Alfama\")\n\n### What we did\n\n* Walked up to the castle\n* Took the tram to Belém\n    * ate too many pastries\n    * visited the monastery\n* Listened to fado\n\n### Costs\n\n| Item | Price | Notes |\n|:-----|------:|:-----:|\n| Hotel | €90 | per night |\n| Tram | €3 | one ride |\n| Pastry | €1.20 | worth it |\n\nWould go again &mdash; 10/10. Tom &amp; Jerry would approve & so would I.\n",
+    "before": "<h2 id=\"three-days-in-lisbon\">Three days in Lisbon</h2>\n<p>We arrived on a Tuesday. The city was <strong>warm</strong>, the trams were <em>slow</em>, and the pastéis de nata were perfect.</p>\n<p><img src=\"https://images.example.com/tram-28.jpg\" alt=\"Tram 28\" title=\"Tram 28 in Alfama\"></p>\n<h3 id=\"what-we-did\">What we did</h3>\n<ul>\n<li>Walked up to the castle</li>\n<li>Took the tram to Belém<ul>\n<li>ate too many pastries</li>\n<li>visited the monastery</li>\n</ul>\n</li>\n<li>Listened to fado</li>\n</ul>\n<h3 id=\"costs\">Costs</h3>\n<table>\n<thead>\n<tr>\n<th style=\"text-align:left\">Item</th>\n<th style=\"text-align:right\">Price</th>\n<th style=\"text-align:center\">Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:left\">Hotel</td>\n<td style=\"text-align:right\">€90</td>\n<td style=\"text-align:center\">per night</td>\n</tr>\n<tr>\n<td style=\"text-align:left\">Tram</td>\n<td style=\"text-align:right\">€3</td>\n<td style=\"text-align:center\">one ride</td>\n</tr>\n<tr>\n<td style=\"text-align:left\">Pastry</td>\n<td style=\"text-align:right\">€1.20</td>\n<td style=\"text-align:center\">worth it</td>\n</tr>\n</tbody>\n</table>\n<p>Would go again &mdash; 10/10. Tom &amp; Jerry would approve &amp; so would I.</p>\n",
+    "after": "<h2 id=\"three-days-in-lisbon\">Three days in Lisbon</h2>\n<p>We arrived on a Tuesday. The city was <strong>warm</strong>, the trams were <em>slow</em>, and the pastéis de nata were perfect.</p>\n<p><img src=\"https://images.example.com/tram-28.jpg\" alt=\"Tram 28\" title=\"Tram 28 in Alfama\"></p>\n<h3 id=\"what-we-did\">What we did</h3>\n<ul>\n<li>Walked up to the castle</li>\n<li>Took the tram to Belém<ul>\n<li>ate too many pastries</li>\n<li>visited the monastery</li>\n</ul>\n</li>\n<li>Listened to fado</li>\n</ul>\n<h3 id=\"costs\">Costs</h3>\n<table>\n<thead>\n<tr>\n<th style=\"text-align:left\">Item</th>\n<th style=\"text-align:right\">Price</th>\n<th style=\"text-align:center\">Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:left\">Hotel</td>\n<td style=\"text-align:right\">€90</td>\n<td style=\"text-align:center\">per night</td>\n</tr>\n<tr>\n<td style=\"text-align:left\">Tram</td>\n<td style=\"text-align:right\">€3</td>\n<td style=\"text-align:center\">one ride</td>\n</tr>\n<tr>\n<td style=\"text-align:left\">Pastry</td>\n<td style=\"text-align:right\">€1.20</td>\n<td style=\"text-align:center\">worth it</td>\n</tr>\n</tbody>\n</table>\n<p>Would go again — 10/10. Tom &amp; Jerry would approve &amp; so would I.</p>\n"
+  },
+  {
+    "name": "realistic/post-code-review",
+    "body": "Code review checklist\n=====================\n\nBefore you approve a pull request:\n\n- [ ] tests pass\n- [x] the diff is small\n- [ ] names are clear\n\nSome notes on style\n-------------------\n\nUse `const` by default, `let` when you must, and never `var`.\n\n    // indented code block\n    const answer = 42;\n\nLine one ends with two spaces  \nso this is a hard break.\n\nEscaped characters: \\*not emphasis\\*, \\_also not\\_, 1\\. not a list.\n\n~~Deprecated advice~~ ~single tilde~ stays text.\n\nFootnote-ish text[^1] and a reference [link][ref].\n\n[ref]: https://example.com/ref \"Reference title\"\n",
+    "before": "<h1 id=\"code-review-checklist\">Code review checklist</h1>\n<p>Before you approve a pull request:</p>\n<ul>\n<li>[ ] tests pass</li>\n<li>[x] the diff is small</li>\n<li>[ ] names are clear</li>\n</ul>\n<h2 id=\"some-notes-on-style\">Some notes on style</h2>\n<p>Use <code>const</code> by default, <code>let</code> when you must, and never <code>var</code>.</p>\n<pre><code>// indented code block\nconst answer = 42;\n</code></pre><p>Line one ends with two spaces<br>so this is a hard break.</p>\n<p>Escaped characters: *not emphasis*, _also not_, 1. not a list.</p>\n<p><del>Deprecated advice</del> ~single tilde~ stays text.</p>\n<p>Footnote-ish text[^1] and a reference <a href=\"https://example.com/ref\" title=\"Reference title\">link</a>.</p>\n",
+    "after": "<h1 id=\"code-review-checklist\">Code review checklist</h1>\n<p>Before you approve a pull request:</p>\n<ul>\n<li>[ ] tests pass</li>\n<li>[x] the diff is small</li>\n<li>[ ] names are clear</li>\n</ul>\n<h2 id=\"some-notes-on-style\">Some notes on style</h2>\n<p>Use <code>const</code> by default, <code>let</code> when you must, and never <code>var</code>.</p>\n<pre><code>// indented code block\nconst answer = 42;\n</code></pre><p>Line one ends with two spaces<br>so this is a hard break.</p>\n<p>Escaped characters: *not emphasis*, _also not_, 1. not a list.</p>\n<p><del>Deprecated advice</del> ~single tilde~ stays text.</p>\n<p>Footnote-ish text[^1] and a reference <a href=\"https://example.com/ref\" title=\"Reference title\">link</a>.</p>\n"
+  },
+  {
+    "name": "realistic/post-html-mix",
+    "body": "I tried writing <b>bold</b> in HTML and <em>this</em> too.\n\n<div class=\"note\">\nThis is a **note** in a div.\n</div>\n\n<!-- a comment -->\n\n<p>Paragraph tag</p>\n\nThen a normal paragraph with a <br> line break and an <img src=\"x.png\"> image tag.\n\n<table><tr><td>cell</td></tr></table>\n",
+    "before": "<p>I tried writing &lt;b&gt;bold&lt;/b&gt; in HTML and &lt;em&gt;this&lt;/em&gt; too.</p>\n<p>&lt;div class=&quot;note&quot;&gt;\nThis is a <strong>note</strong> in a div.\n&lt;/div&gt;\n\n</p>\n<p>&lt;!-- a comment --&gt;\n</p>\n<p>&lt;p&gt;Paragraph tag&lt;/p&gt;\n\n</p>\n<p>Then a normal paragraph with a &lt;br&gt; line break and an &lt;img src=&quot;x.png&quot;&gt; image tag.</p>\n<p>&lt;table&gt;&lt;tr&gt;&lt;td&gt;cell&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;\n</p>\n",
+    "after": "<p>I tried writing &lt;b&gt;bold&lt;/b&gt; in HTML and &lt;em&gt;this&lt;/em&gt; too.</p>\n<p>&lt;div class=\"note\"&gt;\nThis is a <strong>note</strong> in a div.\n&lt;/div&gt;\n\n</p>\n<p>&lt;!-- a comment --&gt;\n</p>\n<p>&lt;p&gt;Paragraph tag&lt;/p&gt;\n\n</p>\n<p>Then a normal paragraph with a &lt;br&gt; line break and an &lt;img src=\"x.png\"&gt; image tag.</p>\n<p>&lt;table&gt;&lt;tr&gt;&lt;td&gt;cell&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;\n</p>\n"
+  },
+  {
+    "name": "realistic/post-lists",
+    "body": "Shopping:\n\n1. eggs\n2. milk\n3. bread\n\nStarting at five:\n\n5. five\n6. six\n\nLoose list:\n\n- one\n\n- two\n\n- three\n\nMixed:\n\n- item with `code`\n- item with [link](http://example.com)\n- item with **bold**\n",
+    "before": "<p>Shopping:</p>\n<ol>\n<li>eggs</li>\n<li>milk</li>\n<li>bread</li>\n</ol>\n<p>Starting at five:</p>\n<ol start=\"5\">\n<li>five</li>\n<li>six</li>\n</ol>\n<p>Loose list:</p>\n<ul>\n<li><p>one</p>\n</li>\n<li><p>two</p>\n</li>\n<li><p>three</p>\n</li>\n</ul>\n<p>Mixed:</p>\n<ul>\n<li>item with <code>code</code></li>\n<li>item with <a href=\"http://example.com\">link</a></li>\n<li>item with <strong>bold</strong></li>\n</ul>\n",
+    "after": "<p>Shopping:</p>\n<ol>\n<li>eggs</li>\n<li>milk</li>\n<li>bread</li>\n</ol>\n<p>Starting at five:</p>\n<ol start=\"5\">\n<li>five</li>\n<li>six</li>\n</ol>\n<p>Loose list:</p>\n<ul>\n<li><p>one</p>\n</li>\n<li><p>two</p>\n</li>\n<li><p>three</p>\n</li>\n</ul>\n<p>Mixed:</p>\n<ul>\n<li>item with <code>code</code></li>\n<li>item with <a href=\"http://example.com\">link</a></li>\n<li>item with <strong>bold</strong></li>\n</ul>\n"
+  },
+  {
+    "name": "realistic/post-headings",
+    "body": "# Hello, World!\n## What's new in v2.0?\n### C++ & Rust: a comparison\n#### Über cool\n##### 100% done\n###### _emphasis_ in [a link](http://x.y)\n# Location\n# Cookie\n",
+    "before": "<h1 id=\"hello-world-\">Hello, World!</h1>\n<h2 id=\"what-s-new-in-v2-0-\">What&#39;s new in v2.0?</h2>\n<h3 id=\"c-rust-a-comparison\">C++ &amp; Rust: a comparison</h3>\n<h4 id=\"-ber-cool\">Über cool</h4>\n<h5 id=\"100-done\">100% done</h5>\n<h6 id=\"emphasis-in-a-link\"><em>emphasis</em> in <a href=\"http://x.y\">a link</a></h6>\n<h1 id=\"location\">Location</h1>\n<h1 id=\"cookie\">Cookie</h1>\n",
+    "after": "<h1 id=\"hello-world-\">Hello, World!</h1>\n<h2 id=\"what-s-new-in-v2-0-\">What's new in v2.0?</h2>\n<h3 id=\"c-rust-a-comparison\">C++ &amp; Rust: a comparison</h3>\n<h4 id=\"-ber-cool\">Über cool</h4>\n<h5 id=\"100-done\">100% done</h5>\n<h6 id=\"emphasis-in-a-link\"><em>emphasis</em> in <a href=\"http://x.y\">a link</a></h6>\n<h1>Location</h1>\n<h1>Cookie</h1>\n",
+    "pageDiffers": true
+  },
+  {
+    "name": "realistic/post-long-text",
+    "body": "It was a dark and stormy night; the rain fell in torrents — except at occasional intervals, when it was checked by a violent gust of wind which swept up the streets (for it is in London that our scene lies), rattling along the house-tops, and fiercely agitating the scanty flame of the lamps that struggled against the darkness.\n\n\"Quotes\" and 'apostrophes' and ellipses... and dashes -- like this.\n\nNumbers: 3 < 5 and 7 > 2. Email: <someone@example.com>. URL: <https://example.com/path?a=1&b=2>.\n\nA sentence with an underscore_in_word and snake_case_names.\n\n**Bold with *nested italic* inside** and *italic with **bold** inside*.\n",
+    "before": "<p>It was a dark and stormy night; the rain fell in torrents — except at occasional intervals, when it was checked by a violent gust of wind which swept up the streets (for it is in London that our scene lies), rattling along the house-tops, and fiercely agitating the scanty flame of the lamps that struggled against the darkness.</p>\n<p>&quot;Quotes&quot; and &#39;apostrophes&#39; and ellipses... and dashes -- like this.</p>\n<p>Numbers: 3 &lt; 5 and 7 &gt; 2. Email: <a href=\"mailto:someone@example.com\">someone@example.com</a>. URL: <a href=\"https://example.com/path?a=1&amp;b=2\">https://example.com/path?a=1&amp;b=2</a>.</p>\n<p>A sentence with an underscore_in_word and snake_case_names.</p>\n<p><strong>Bold with <em>nested italic</em> inside</strong> and <em>italic with <strong>bold</strong> inside</em>.</p>\n",
+    "after": "<p>It was a dark and stormy night; the rain fell in torrents — except at occasional intervals, when it was checked by a violent gust of wind which swept up the streets (for it is in London that our scene lies), rattling along the house-tops, and fiercely agitating the scanty flame of the lamps that struggled against the darkness.</p>\n<p>\"Quotes\" and 'apostrophes' and ellipses... and dashes -- like this.</p>\n<p>Numbers: 3 &lt; 5 and 7 &gt; 2. Email: <a href=\"mailto:someone@example.com\">someone@example.com</a>. URL: <a href=\"https://example.com/path?a=1&amp;b=2\">https://example.com/path?a=1&amp;b=2</a>.</p>\n<p>A sentence with an underscore_in_word and snake_case_names.</p>\n<p><strong>Bold with <em>nested italic</em> inside</strong> and <em>italic with <strong>bold</strong> inside</em>.</p>\n"
+  },
+  {
+    "name": "realistic/post-blockquote",
+    "body": "> Quote line one\n> quote line two\n>\n> > nested quote\n\nAfter the quote.\n\n> Quote with a list:\n> - a\n> - b\n",
+    "before": "<blockquote>\n<p>Quote line one\nquote line two</p>\n<blockquote>\n<p>nested quote</p>\n</blockquote>\n</blockquote>\n<p>After the quote.</p>\n<blockquote>\n<p>Quote with a list:</p>\n<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>Quote line one\nquote line two</p>\n<blockquote>\n<p>nested quote</p>\n</blockquote>\n</blockquote>\n<p>After the quote.</p>\n<blockquote>\n<p>Quote with a list:</p>\n<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n</blockquote>\n"
+  },
+  {
+    "name": "realistic/post-unicode",
+    "body": "Emoji 🐉 and accents: café, naïve, jalapeño. 中文段落。 Ελληνικά.\n\n[Ünïcödé link](https://example.com/café)\n",
+    "before": "<p>Emoji 🐉 and accents: café, naïve, jalapeño. 中文段落。 Ελληνικά.</p>\n<p><a href=\"https://example.com/café\">Ünïcödé link</a></p>\n",
+    "after": "<p>Emoji 🐉 and accents: café, naïve, jalapeño. 中文段落。 Ελληνικά.</p>\n<p><a href=\"https://example.com/café\">Ünïcödé link</a></p>\n"
+  },
+  {
+    "name": "tricky/parens-in-url",
+    "body": "See [Dragon](https://en.wikipedia.org/wiki/Dragon_(disambiguation)) for more.",
+    "before": "<p>See <a href=\"https://en.wikipedia.org/wiki/Dragon_(disambiguation\">Dragon</a>) for more.</p>\n",
+    "after": "<p>See <a href=\"https://en.wikipedia.org/wiki/Dragon_(disambiguation\">Dragon</a>) for more.</p>\n"
+  },
+  {
+    "name": "tricky/nested-brackets",
+    "body": "A [link [with] brackets](http://example.com) here.",
+    "before": "<p>A <a href=\"http://example.com\">link [with] brackets</a> here.</p>\n",
+    "after": "<p>A <a href=\"http://example.com\">link [with] brackets</a> here.</p>\n"
+  },
+  {
+    "name": "tricky/intraword-emphasis",
+    "body": "un*frigging*believable, 2*3*4, a * b * c, **bold**text, _italic_text, file_name_with_underscores.js",
+    "before": "<p>un<em>frigging</em>believable, 2<em>3</em>4, a <em> b </em> c, <strong>bold</strong>text, _italic_text, file_name_with_underscores.js</p>\n",
+    "after": "<p>un<em>frigging</em>believable, 2<em>3</em>4, a <em> b </em> c, <strong>bold</strong>text, _italic_text, file_name_with_underscores.js</p>\n"
+  },
+  {
+    "name": "tricky/emphasis-mix",
+    "body": "***bold italic*** and __bold__ and _it_ and *a **b** c* and **a *b* c**",
+    "before": "<p><strong><em>bold italic</em></strong> and <strong>bold</strong> and _it_ and <em>a <strong>b</strong> c</em> and <strong>a <em>b</em> c</strong></p>\n",
+    "after": "<p><strong><em>bold italic</em></strong> and <strong>bold</strong> and _it_ and <em>a <strong>b</strong> c</em> and <strong>a <em>b</em> c</strong></p>\n"
+  },
+  {
+    "name": "tricky/url-punctuation",
+    "body": "Visit http://example.com. Or https://example.com/a_b_c, or (http://example.com/x).",
+    "before": "<p>Visit <a href=\"http://example.com\">http://example.com</a>. Or <a href=\"https://example.com/a_b_c\">https://example.com/a_b_c</a>, or (<a href=\"http://example.com/x)\">http://example.com/x)</a>.</p>\n",
+    "after": "<p>Visit <a href=\"http://example.com\">http://example.com</a>. Or <a href=\"https://example.com/a_b_c\">https://example.com/a_b_c</a>, or (<a href=\"http://example.com/x)\">http://example.com/x)</a>.</p>\n"
+  },
+  {
+    "name": "tricky/list-after-paragraph",
+    "body": "Some text\n- a\n- b\n\nMore text\n2. two\n3. three",
+    "before": "<p>Some text</p>\n<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<p>More text</p>\n<ol start=\"2\">\n<li>two</li>\n<li>three</li>\n</ol>\n",
+    "after": "<p>Some text</p>\n<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<p>More text</p>\n<ol start=\"2\">\n<li>two</li>\n<li>three</li>\n</ol>\n"
+  },
+  {
+    "name": "tricky/year-list",
+    "body": "1986. What a great season.",
+    "before": "<ol start=\"1986\">\n<li>What a great season.</li>\n</ol>\n",
+    "after": "<ol start=\"1986\">\n<li>What a great season.</li>\n</ol>\n"
+  },
+  {
+    "name": "tricky/setext",
+    "body": "Title\n---\n\nAnother\n===",
+    "before": "<h2 id=\"title\">Title</h2>\n<h1 id=\"another\">Another</h1>\n",
+    "after": "<h2>Title</h2>\n<h1 id=\"another\">Another</h1>\n",
+    "pageDiffers": true
+  },
+  {
+    "name": "tricky/nptable",
+    "body": "a | b\n--|--\n1 | 2\n3 | 4",
+    "before": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n<tr>\n<td>3</td>\n<td>4</td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n<tr>\n<td>3</td>\n<td>4</td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "tricky/code-entities",
+    "body": "`&copy; <b>` and\n\n```html\n<div>&amp;</div>\n```",
+    "before": "<p><code>&amp;copy; &lt;b&gt;</code> and</p>\n<pre><code class=\"lang-html\">&lt;div&gt;&amp;amp;&lt;/div&gt;\n</code></pre>\n",
+    "after": "<p><code>&amp;copy; &lt;b&gt;</code> and</p>\n<pre><code class=\"lang-html\">&lt;div&gt;&amp;amp;&lt;/div&gt;\n</code></pre>\n"
+  },
+  {
+    "name": "tricky/backslash-break",
+    "body": "line one\\\nline two",
+    "before": "<p>line one\\\nline two</p>\n",
+    "after": "<p>line one\\\nline two</p>\n"
+  },
+  {
+    "name": "tricky/tab-indent",
+    "body": "\tcode with tab\n\nparagraph",
+    "before": "<pre><code>code with tab\n</code></pre><p>paragraph</p>\n",
+    "after": "<pre><code>code with tab\n</code></pre><p>paragraph</p>\n"
+  },
+  {
+    "name": "tricky/html-entity-text",
+    "body": "AT&T, &copy; 2020, &#169;, 5 &lt; 6",
+    "before": "<p>AT&amp;T, &copy; 2020, &#169;, 5 &lt; 6</p>\n",
+    "after": "<p>AT&amp;T, © 2020, ©, 5 &lt; 6</p>\n"
+  },
+  {
+    "name": "tricky/hash-no-space",
+    "body": "#hashtag at start\n\n#1 fan",
+    "before": "<p>#hashtag at start</p>\n<p>#1 fan</p>\n",
+    "after": "<p>#hashtag at start</p>\n<p>#1 fan</p>\n"
+  },
+  {
+    "name": "tricky/heading-trailing-hashes",
+    "body": "## Title ##\n\n### Title with # inside ###",
+    "before": "<h2 id=\"title\">Title</h2>\n<h3 id=\"title-with-inside\">Title with # inside</h3>\n",
+    "after": "<h2>Title</h2>\n<h3 id=\"title-with-inside\">Title with # inside</h3>\n",
+    "pageDiffers": true
+  },
+  {
+    "name": "tricky/link-with-title",
+    "body": "[a](http://a.com \"Title\") and [b](<http://b.com/x y>)",
+    "before": "<p><a href=\"http://a.com\" title=\"Title\">a</a> and <a href=\"http://b.com/x y\">b</a></p>\n",
+    "after": "<p><a href=\"http://a.com\" title=\"Title\">a</a> and <a href=\"http://b.com/x y\">b</a></p>\n"
+  },
+  {
+    "name": "tricky/ref-link",
+    "body": "[Google][] and [g]\n\n[google]: https://google.com\n[g]: https://google.com 'G'",
+    "before": "<p><a href=\"https://google.com\">Google</a> and <a href=\"https://google.com\" title=\"G\">g</a></p>\n",
+    "after": "<p><a href=\"https://google.com\">Google</a> and <a href=\"https://google.com\" title=\"G\">g</a></p>\n"
+  },
+  {
+    "name": "tricky/autolinks",
+    "body": "<https://example.com> and <mailto:a@b.co> and www.example.com/path and ftp://files.example.com",
+    "before": "<p><a href=\"https://example.com\">https://example.com</a> and <a href=\"mailto:a@b.co\">mailto:a@b.co</a> and <a href=\"http://www.example.com/path\">www.example.com/path</a> and <a href=\"ftp://files.example.com\">ftp://files.example.com</a></p>\n",
+    "after": "<p><a href=\"https://example.com\">https://example.com</a> and <a href=\"mailto:a@b.co\">mailto:a@b.co</a> and <a href=\"http://www.example.com/path\">www.example.com/path</a> and <a href=\"ftp://files.example.com\">ftp://files.example.com</a></p>\n"
+  },
+  {
+    "name": "tricky/image-ref",
+    "body": "![alt text][logo]\n\n[logo]: https://example.com/logo.png \"Logo\"",
+    "before": "<p><img src=\"https://example.com/logo.png\" alt=\"alt text\" title=\"Logo\"></p>\n",
+    "after": "<p><img src=\"https://example.com/logo.png\" alt=\"alt text\" title=\"Logo\"></p>\n"
+  },
+  {
+    "name": "tricky/hr-variants",
+    "body": "a\n\n***\n\nb\n\n- - -\n\nc\n\n___",
+    "before": "<p>a</p>\n<hr>\n<p>b</p>\n<hr>\n<p>c</p>\n<hr>\n",
+    "after": "<p>a</p>\n<hr>\n<p>b</p>\n<hr>\n<p>c</p>\n<hr>\n"
+  },
+  {
+    "name": "tricky/nested-lists",
+    "body": "1. one\n   - sub a\n   - sub b\n2. two\n\n- x\n  1. y\n  2. z",
+    "before": "<ol>\n<li>one<ul>\n<li>sub a</li>\n<li>sub b</li>\n</ul>\n</li>\n<li><p>two</p>\n</li>\n<li><p>x</p>\n<ol>\n<li>y</li>\n<li>z</li>\n</ol>\n</li>\n</ol>\n",
+    "after": "<ol>\n<li>one<ul>\n<li>sub a</li>\n<li>sub b</li>\n</ul>\n</li>\n<li><p>two</p>\n</li>\n<li><p>x</p>\n<ol>\n<li>y</li>\n<li>z</li>\n</ol>\n</li>\n</ol>\n"
+  },
+  {
+    "name": "tricky/list-with-paragraphs",
+    "body": "- item one\n\n  continued paragraph\n\n- item two",
+    "before": "<ul>\n<li><p>item one</p>\n<p>continued paragraph</p>\n</li>\n<li><p>item two</p>\n</li>\n</ul>\n",
+    "after": "<ul>\n<li><p>item one</p>\n<p>continued paragraph</p>\n</li>\n<li><p>item two</p>\n</li>\n</ul>\n"
+  },
+  {
+    "name": "tricky/blockquote-lazy",
+    "body": "> quoted\ncontinues lazily\n\nafter",
+    "before": "<blockquote>\n<p>quoted\ncontinues lazily</p>\n</blockquote>\n<p>after</p>\n",
+    "after": "<blockquote>\n<p>quoted\ncontinues lazily</p>\n</blockquote>\n<p>after</p>\n"
+  },
+  {
+    "name": "tricky/fence-tildes",
+    "body": "~~~python\nprint(\"hi\")\n~~~",
+    "before": "<pre><code class=\"lang-python\">print(&quot;hi&quot;)\n</code></pre>\n",
+    "after": "<pre><code class=\"lang-python\">print(\"hi\")\n</code></pre>\n"
+  },
+  {
+    "name": "tricky/fence-info-words",
+    "body": "```js title=\"x\"\nlet a = 1;\n```",
+    "before": "<p><code>js title=&quot;x&quot;\nlet a = 1;</code></p>\n",
+    "after": "<p><code>js title=\"x\"\nlet a = 1;</code></p>\n"
+  },
+  {
+    "name": "tricky/inline-html-a",
+    "body": "Click <a href=\"http://x.com\">here</a> now.",
+    "before": "<p>Click &lt;a href=&quot;http://x.com&quot;&gt;here&lt;/a&gt; now.</p>\n",
+    "after": "<p>Click &lt;a href=\"http://x.com\"&gt;here&lt;/a&gt; now.</p>\n"
+  },
+  {
+    "name": "tricky/strikethrough",
+    "body": "~~gone~~ and ~~two words~~",
+    "before": "<p><del>gone</del> and <del>two words</del></p>\n",
+    "after": "<p><del>gone</del> and <del>two words</del></p>\n"
+  },
+  {
+    "name": "tricky/html-block-blank-lines",
+    "body": "<div>\n\n*hi*\n\n</div>",
+    "before": "<p>&lt;div&gt;\n\n<em>hi</em>\n\n&lt;/div&gt;</p>\n",
+    "after": "<p>&lt;div&gt;\n\n<em>hi</em>\n\n&lt;/div&gt;</p>\n"
+  },
+  {
+    "name": "tricky/trailing-spaces-break",
+    "body": "one  \ntwo",
+    "before": "<p>one<br>two</p>\n",
+    "after": "<p>one<br>two</p>\n"
+  },
+  {
+    "name": "tricky/empty",
+    "body": "",
+    "before": "",
+    "after": ""
+  },
+  {
+    "name": "tricky/only-whitespace",
+    "body": "   \n\n  ",
+    "before": "",
+    "after": ""
+  },
+  {
+    "name": "tricky/escapes",
+    "body": "\\# not heading\n\n\\- not list\n\n\\`not code\\` and \\\\ backslash and \\~ tilde",
+    "before": "<p># not heading</p>\n<p>- not list</p>\n<p>`not code` and \\ backslash and ~ tilde</p>\n",
+    "after": "<p># not heading</p>\n<p>- not list</p>\n<p>`not code` and \\ backslash and ~ tilde</p>\n"
+  },
+  {
+    "name": "attacks/script-tag",
+    "body": "<script>alert(1)</script>",
+    "before": "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>\n",
+    "after": "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>\n"
+  },
+  {
+    "name": "attacks/img-onerror",
+    "body": "<img src=x onerror=alert(1)>",
+    "before": "<p>&lt;img src=x onerror=alert(1)&gt;</p>\n",
+    "after": "<p>&lt;img src=x onerror=alert(1)&gt;</p>\n"
+  },
+  {
+    "name": "attacks/link-javascript",
+    "body": "[x](javascript:alert(1))",
+    "before": "<p>x)</p>\n",
+    "after": "<p>x)</p>\n"
+  },
+  {
+    "name": "attacks/link-javascript-entity",
+    "body": "[x](javascript&#58;alert(1))",
+    "before": "<p>x)</p>\n",
+    "after": "<p>x)</p>\n"
+  },
+  {
+    "name": "attacks/link-javascript-tab",
+    "body": "[x](java\tscript:alert(1))",
+    "before": "<p>x)</p>\n",
+    "after": "<p>x)</p>\n"
+  },
+  {
+    "name": "attacks/link-vbscript",
+    "body": "[x](vbscript:msgbox(1))",
+    "before": "<p>x)</p>\n",
+    "after": "<p>x)</p>\n"
+  },
+  {
+    "name": "attacks/link-data",
+    "body": "[x](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)",
+    "before": "<p>x</p>\n",
+    "after": "<p>x</p>\n"
+  },
+  {
+    "name": "attacks/link-ref-javascript",
+    "body": "[x][a]\n\n[a]: javascript:alert(1)",
+    "before": "<p>x</p>\n",
+    "after": "<p>x</p>\n"
+  },
+  {
+    "name": "attacks/autolink-javascript",
+    "body": "<javascript:alert(1)>",
+    "before": "<p>javascript:alert(1)</p>\n",
+    "after": "<p>javascript:alert(1)</p>\n"
+  },
+  {
+    "name": "attacks/image-javascript",
+    "body": "![x](javascript:alert(1))",
+    "before": "<p><img src=\"javascript:alert(1\" alt=\"x\">)</p>\n",
+    "after": "<p>x)</p>\n",
+    "parserDiffers": true,
+    "pageDiffers": true
+  },
+  {
+    "name": "attacks/image-vbscript",
+    "body": "![x](vbscript:alert(1))",
+    "before": "<p><img src=\"vbscript:alert(1\" alt=\"x\">)</p>\n",
+    "after": "<p>x)</p>\n",
+    "parserDiffers": true,
+    "pageDiffers": true
+  },
+  {
+    "name": "attacks/image-data-png",
+    "body": "![dot](data:image/png;base64,iVBORw0KGgo=)",
+    "before": "<p><img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"dot\"></p>\n",
+    "after": "<p><img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"dot\"></p>\n"
+  },
+  {
+    "name": "attacks/svg-onload",
+    "body": "<svg onload=alert(1)>",
+    "before": "<p>&lt;svg onload=alert(1)&gt;</p>\n",
+    "after": "<p>&lt;svg onload=alert(1)&gt;</p>\n"
+  },
+  {
+    "name": "attacks/iframe",
+    "body": "<iframe src=\"javascript:alert(1)\"></iframe>",
+    "before": "<p>&lt;iframe src=&quot;javascript:alert(1)&quot;&gt;&lt;/iframe&gt;</p>\n",
+    "after": "<p>&lt;iframe src=\"javascript:alert(1)\"&gt;&lt;/iframe&gt;</p>\n"
+  },
+  {
+    "name": "attacks/link-title-quote",
+    "body": "[x](http://a.b \"a\\\" onmouseover=\\\"alert(1)\")",
+    "before": "<p><a href=\"http://a.b\" title=\"a\\&quot; onmouseover=\\&quot;alert(1)\">x</a></p>\n",
+    "after": "<p><a href=\"http://a.b\" title=\"a\\&quot; onmouseover=\\&quot;alert(1)\">x</a></p>\n"
+  },
+  {
+    "name": "attacks/style-tag",
+    "body": "<style>body{display:none}</style>",
+    "before": "<p>&lt;style&gt;body{display:none}&lt;/style&gt;</p>\n",
+    "after": "<p>&lt;style&gt;body{display:none}&lt;/style&gt;</p>\n"
+  },
+  {
+    "name": "attacks/heading-attr-injection",
+    "body": "# a\" onclick=\"alert(1)",
+    "before": "<h1 id=\"a-onclick-alert-1-\">a&quot; onclick=&quot;alert(1)</h1>\n",
+    "after": "<h1 id=\"a-onclick-alert-1-\">a\" onclick=\"alert(1)</h1>\n"
+  },
+  {
+    "name": "regressions/defs-1",
+    "body": "## Links\n\n- [GitHub]: https://github.com/example/repo\n- [Docs]: https://docs.example.test",
+    "before": "<h2 id=\"links\">Links</h2>\n<ul>\n<li>[GitHub]: <a href=\"https://github.com/example/repo\">https://github.com/example/repo</a></li>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a></li>\n</ul>\n",
+    "after": "<h2>Links</h2>\n<ul>\n<li>[GitHub]: <a href=\"https://github.com/example/repo\">https://github.com/example/repo</a></li>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a></li>\n</ul>\n",
+    "pageDiffers": true
+  },
+  {
+    "name": "regressions/defs-2",
+    "body": "Sources:\n\n1. [1]: https://a.test/paper.pdf\n2. [2]: https://b.test/post",
+    "before": "<p>Sources:</p>\n<ol>\n<li>[1]: <a href=\"https://a.test/paper.pdf\">https://a.test/paper.pdf</a></li>\n<li>[2]: <a href=\"https://b.test/post\">https://b.test/post</a></li>\n</ol>\n",
+    "after": "<p>Sources:</p>\n<ol>\n<li>[1]: <a href=\"https://a.test/paper.pdf\">https://a.test/paper.pdf</a></li>\n<li>[2]: <a href=\"https://b.test/post\">https://b.test/post</a></li>\n</ol>\n"
+  },
+  {
+    "name": "regressions/defs-3",
+    "body": "- [Docs]: https://docs.example.test \"Official docs\"",
+    "before": "<ul>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a> &quot;Official docs&quot;</li>\n</ul>\n",
+    "after": "<ul>\n<li>[Docs]: <a href=\"https://docs.example.test\">https://docs.example.test</a> \"Official docs\"</li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/defs-4",
+    "body": "- [r]: http://a.test\n\n[x][r]",
+    "before": "<ul>\n<li>[r]: <a href=\"http://a.test\">http://a.test</a></li>\n</ul>\n<p>[x][r]</p>\n",
+    "after": "<ul>\n<li>[r]: <a href=\"http://a.test\">http://a.test</a></li>\n</ul>\n<p>[x][r]</p>\n"
+  },
+  {
+    "name": "regressions/defs-5",
+    "body": "> [r]: http://a.test\n\n[x][r]",
+    "before": "<blockquote>\n</blockquote>\n<p><a href=\"http://a.test\">x</a></p>\n",
+    "after": "<blockquote>\n</blockquote>\n<p><a href=\"http://a.test\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-6",
+    "body": "[x][r]\n\n[r]: <http://a.test/a b>",
+    "before": "<p>[x][r]</p>\n<p>[r]: &lt;<a href=\"http://a.test/a\">http://a.test/a</a> b&gt;</p>\n",
+    "after": "<p>[x][r]</p>\n<p>[r]: &lt;<a href=\"http://a.test/a\">http://a.test/a</a> b&gt;</p>\n"
+  },
+  {
+    "name": "regressions/defs-7",
+    "body": "[r]:>",
+    "before": "<p>[r]:&gt;</p>\n",
+    "after": "<p>[r]:&gt;</p>\n"
+  },
+  {
+    "name": "regressions/defs-8",
+    "body": "[x][ẞ]\n\n[SS]: http://a.test",
+    "before": "<p>[x][ẞ]</p>\n",
+    "after": "<p>[x][ẞ]</p>\n"
+  },
+  {
+    "name": "regressions/defs-9",
+    "body": "[x][a\\]b]\n\n[a\\]b]: http://a.test",
+    "before": "<p>[x]<a href=\"http://a.test\">a]b</a></p>\n",
+    "after": "<p>[x]<a href=\"http://a.test\">a]b</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-10",
+    "body": "[r]:x \"\"\"\"",
+    "before": "",
+    "after": ""
+  },
+  {
+    "name": "regressions/defs-11",
+    "body": "[r]:_\n[R]][]",
+    "before": "<p>[R]][]</p>\n",
+    "after": "<p>[R]][]</p>\n"
+  },
+  {
+    "name": "regressions/defs-12",
+    "body": "[x_y]:_\n[x_y]][]",
+    "before": "<p>[x_y]][]</p>\n",
+    "after": "<p>[x_y]][]</p>\n"
+  },
+  {
+    "name": "regressions/defs-13",
+    "body": "[x][r]\n\n[r]: <>",
+    "before": "<p><a href=\"&lt;\">x</a></p>\n",
+    "after": "<p><a href=\"&lt;\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-14",
+    "body": "[x][r]\n\n[r]: http://first.test\n[r]: http://second.test",
+    "before": "<p><a href=\"http://first.test\">x</a></p>\n",
+    "after": "<p><a href=\"http://first.test\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-15",
+    "body": "[constructor]: http://x\n\n[constructor]",
+    "before": "<p>[constructor]</p>\n",
+    "after": "<p>[constructor]</p>\n"
+  },
+  {
+    "name": "regressions/defs-16",
+    "body": "[a]: x 'two\nlines'\n\n[a]",
+    "before": "<p><a href=\"x\" title=\"two\nlines\">a</a></p>\n",
+    "after": "<p><a href=\"x\" title=\"two\nlines\">a</a></p>\n"
+  },
+  {
+    "name": "regressions/defs-17",
+    "body": "[a]: x \"a \"b\" c\"\n\n[a]",
+    "before": "<p><a href=\"x\" title=\"a &quot;b&quot; c\">a</a></p>\n",
+    "after": "<p><a href=\"x\" title=\"a &quot;b&quot; c\">a</a></p>\n"
+  },
+  {
+    "name": "regressions/emails-1",
+    "body": "Contact _team@example.test or *sales@example.test* today.",
+    "before": "<p>Contact <a href=\"mailto:_team@example.test\">_team@example.test</a> or <a href=\"mailto:*sales@example.test\">*sales@example.test</a>* today.</p>\n",
+    "after": "<p>Contact <a href=\"mailto:_team@example.test\">_team@example.test</a> or <a href=\"mailto:*sales@example.test\">*sales@example.test</a>* today.</p>\n"
+  },
+  {
+    "name": "regressions/emails-2",
+    "body": "_@z.t",
+    "before": "<p><a href=\"mailto:_@z.t\">_@z.t</a></p>\n",
+    "after": "<p><a href=\"mailto:_@z.t\">_@z.t</a></p>\n"
+  },
+  {
+    "name": "regressions/emails-3",
+    "body": "``@z.t",
+    "before": "<p><a href=\"mailto:``@z.t\">``@z.t</a></p>\n",
+    "after": "<p><a href=\"mailto:``@z.t\">``@z.t</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-1",
+    "body": "[1.]:\\_\n[1.]",
+    "before": "<p><a href=\"\\_\">1.</a></p>\n",
+    "after": "<p><a href=\"\\_\">1.</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-2",
+    "body": "[x][r]\n\n[r]: http://a.test \"a \\\"quoted\\\" word\"",
+    "before": "<p><a href=\"http://a.test\" title=\"a \\&quot;quoted\\&quot; word\">x</a></p>\n",
+    "after": "<p><a href=\"http://a.test\" title=\"a \\&quot;quoted\\&quot; word\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-3",
+    "body": "[x][r]\n\n[r]: http://a.test/\\_x\\_",
+    "before": "<p><a href=\"http://a.test/\\_x\\_\">x</a></p>\n",
+    "after": "<p><a href=\"http://a.test/\\_x\\_\">x</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-4",
+    "body": "# \\>",
+    "before": "<h1 id=\"-\">></h1>\n",
+    "after": "<h1 id=\"-\">&gt;</h1>\n"
+  },
+  {
+    "name": "regressions/escapes-5",
+    "body": "x  \n t",
+    "before": "<p>x<br> t</p>\n",
+    "after": "<p>x<br> t</p>\n"
+  },
+  {
+    "name": "regressions/escapes-6",
+    "body": "!  \n \"",
+    "before": "<p>!<br> &quot;</p>\n",
+    "after": "<p>!<br> \"</p>\n"
+  },
+  {
+    "name": "regressions/escapes-7",
+    "body": "<a \"\">[foo]http://x\n[foo]:\n--",
+    "before": "<p>&lt;a &quot;&quot;&gt;<a href=\"--\">foo</a><a href=\"http://x\">http://x</a></p>\n",
+    "after": "<p>&lt;a \"\"&gt;<a href=\"--\">foo</a><a href=\"http://x\">http://x</a></p>\n"
+  },
+  {
+    "name": "regressions/escapes-8",
+    "body": "<a \"\">![]()http://x",
+    "before": "<p>&lt;a &quot;&quot;&gt;<img src=\"\" alt=\"\"><a href=\"http://x\">http://x</a></p>\n",
+    "after": "<p>&lt;a \"\"&gt;<img src=\"\" alt=\"\"><a href=\"http://x\">http://x</a></p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-1",
+    "body": "***a",
+    "before": "<p>***a</p>\n",
+    "after": "<p>***a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-2",
+    "body": "*****a",
+    "before": "<p><strong>*</strong>a</p>\n",
+    "after": "<p><strong>*</strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-3",
+    "body": "*******a",
+    "before": "<p><strong>***</strong>a</p>\n",
+    "after": "<p><strong>***</strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-4",
+    "body": "*********a",
+    "before": "<p><strong><strong>*</strong></strong>a</p>\n",
+    "after": "<p><strong><strong>*</strong></strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-7",
+    "body": "***************a",
+    "before": "<p><strong><strong><strong>***</strong></strong></strong>a</p>\n",
+    "after": "<p><strong><strong><strong>***</strong></strong></strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-40",
+    "body": "*********************************************************************************a",
+    "before": "<p><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>*</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong>a</p>\n",
+    "after": "<p><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>*</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong>a</p>\n"
+  },
+  {
+    "name": "regressions/nested-emphasis-closed",
+    "body": "***a** b*",
+    "before": "<p><strong>*a</strong> b*</p>\n",
+    "after": "<p><strong>*a</strong> b*</p>\n"
+  },
+  {
+    "name": "regressions/separators-tab-before-separator",
+    "body": "\t ",
+    "before": "<p> </p>\n",
+    "after": "<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-spaces-around-separators",
+    "body": "  \n\n  \n\nText   \nmore",
+    "before": "<p> </p>\n<p> </p>\n<p>Text \nmore</p>\n",
+    "after": "<p> </p>\n<p> </p>\n<p>Text \nmore</p>\n"
+  },
+  {
+    "name": "regressions/separators-quote-marker-after-separator",
+    "body": "> >",
+    "before": "<blockquote>\n<p> </p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p> </p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-quote-lines-joined-by-separator",
+    "body": "> a > b",
+    "before": "<blockquote>\n<p>a b</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>a b</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-nested-quotes-with-separators",
+    "body": "> > a > > b  >  c",
+    "before": "<blockquote>\n<blockquote>\n<p>a b  c</p>\n</blockquote>\n</blockquote>\n",
+    "after": "<blockquote>\n<blockquote>\n<p>a b  c</p>\n</blockquote>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-list-indent-after-separator",
+    "body": "- a\n  b    c",
+    "before": "<ul>\n<li>a\nb  c</li>\n</ul>\n",
+    "after": "<ul>\n<li>a\nb  c</li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/separators-code-indent-after-separator",
+    "body": "    a       b",
+    "before": "<pre><code>a   b\n</code></pre>",
+    "after": "<pre><code>a   b\n</code></pre>"
+  },
+  {
+    "name": "regressions/separators-fence-in-quote-after-separator",
+    "body": "> ```\n> x >   ```\n",
+    "before": "<blockquote>\n<pre><code>x \n</code></pre></blockquote>\n",
+    "after": "<blockquote>\n<pre><code>x \n</code></pre></blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-heading-in-quote-after-separator",
+    "body": "> # a > #",
+    "before": "<blockquote>\n<h1 id=\"a-\">a </h1>\n</blockquote>\n",
+    "after": "<blockquote>\n<h1 id=\"a-\">a </h1>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-definition-in-quote-with-separators",
+    "body": "> [a > b]: /u \"t > \"\n>\n> [a b]",
+    "before": "<blockquote>\n<p>[a b]</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>[a b]</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-html-attribute-in-quote-after-separator",
+    "body": "> <b > x=\"1\">\n",
+    "before": "<blockquote>\n<p>&lt;b x=&quot;1&quot;&gt;</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>&lt;b x=\"1\"&gt;</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-loose-list-with-separator",
+    "body": "- a\n\n  b >\n",
+    "before": "<ul>\n<li><p>a</p>\n<p>b &gt;</p>\n</li>\n</ul>\n",
+    "after": "<ul>\n<li><p>a</p>\n<p>b &gt;</p>\n</li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/separators-quote-ending-in-separator",
+    "body": "> a\n>\n> b > ",
+    "before": "<blockquote>\n<p>a</p>\n<p>b </p>\n</blockquote>\n",
+    "after": "<blockquote>\n<p>a</p>\n<p>b </p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-table-row-with-separator",
+    "body": "> | a | b |\n> |---|---|\n> | c > | d |",
+    "before": "<blockquote>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>| c | d |</p>\n</blockquote>\n",
+    "after": "<blockquote>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>| c | d |</p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-quoted-list-with-separators",
+    "body": "> - a > - b\n>   c >   d",
+    "before": "<blockquote>\n<ul>\n<li>a - b\nc d</li>\n</ul>\n</blockquote>\n",
+    "after": "<blockquote>\n<ul>\n<li>a - b\nc d</li>\n</ul>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-dash",
+    "body": "|\n-|\n",
+    "before": "<p>|\n-|</p>\n",
+    "after": "<p>|\n-|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-two-dashes-then-text",
+    "body": "|\n--|\nend|",
+    "before": "<p>|\n--|\nend|</p>\n",
+    "after": "<p>|\n--|\nend|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-text-dash",
+    "body": "|a\n-|\n",
+    "before": "<p>|a\n-|</p>\n",
+    "after": "<p>|a\n-|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-colon-dash",
+    "body": "|\n:-|\n",
+    "before": "<p>|\n:-|</p>\n",
+    "after": "<p>|\n:-|</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-dash-pipe-dash",
+    "body": "|\n-|-\n",
+    "before": "<p>|\n-|-</p>\n",
+    "after": "<p>|\n-|-</p>\n"
+  },
+  {
+    "name": "regressions/table-one-pipe-indented",
+    "body": " |\n-|\nx",
+    "before": "<p> |\n-|\nx</p>\n",
+    "after": "<p> |\n-|\nx</p>\n"
+  },
+  {
+    "name": "regressions/table-two-pipes-dash",
+    "body": "||\n-|\n",
+    "before": "<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/table-pipe-after-text",
+    "body": "a |\n--|\n",
+    "before": "<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/table-no-leading-pipe",
+    "body": "a|b\n-|-\nc|d",
+    "before": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>c</td>\n<td>d</td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/table-leading-pipe-text",
+    "body": "|a|b\n-|-\n",
+    "before": "<table>\n<thead>\n<tr>\n<th></th>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n",
+    "after": "<table>\n<thead>\n<tr>\n<th></th>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  {
+    "name": "regressions/separators-list-then-lone-separator",
+    "body": "* a\n\n ",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-numbered-list-then-lone-separator",
+    "body": "1. a\n\n ",
+    "before": "<ol>\n<li>a</li>\n</ol>\n<p> </p>\n",
+    "after": "<ol>\n<li>a</li>\n</ol>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-list-two-blank-lines-then-separator",
+    "body": "* a\n\n\n ",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-list-trailing-space-then-separator",
+    "body": "* a \n\n ",
+    "before": "<ul>\n<li>a  </li>\n</ul>\n",
+    "after": "<ul>\n<li>a  </li>\n</ul>\n"
+  },
+  {
+    "name": "regressions/separators-list-then-space-separator",
+    "body": "* a\n\n  ",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> </p>\n"
+  },
+  {
+    "name": "regressions/separators-quoted-list-then-separator",
+    "body": "> * a\n>\n>  ",
+    "before": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<p> </p>\n</blockquote>\n",
+    "after": "<blockquote>\n<ul>\n<li>a</li>\n</ul>\n<p> </p>\n</blockquote>\n"
+  },
+  {
+    "name": "regressions/separators-list-then-separator-then-text",
+    "body": "* a\n\n \nb",
+    "before": "<ul>\n<li>a</li>\n</ul>\n<p> \nb</p>\n",
+    "after": "<ul>\n<li>a</li>\n</ul>\n<p> \nb</p>\n"
+  }
+]
